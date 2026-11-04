@@ -1,4 +1,0 @@
-# HYPER SUDOKU (zgjerim) - si Sudoku klasike, plus 4 rajone shtesë 3x3
-# (rreshtat 2-4 / 6-8 x kolonat 2-4 / 6-8): gjithsej 13 rajone.
-# Burimi: sudoku-space.com, "Play Hyper Sudoku online" (transkriptuar nga faqja)
-860007000070006003000500000900000104010008020003002008000000800000209300005000091

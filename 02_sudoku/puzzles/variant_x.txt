@@ -1,4 +1,0 @@
-# X-SUDOKU (zgjerim) - si Sudoku klasike, plus: secila nga dy diagonalet kryesore
-# përmban numrat 1-9 vetëm një herë.
-# Burimi: sudoku-space.com, "Play X-Sudoku online" (transkriptuar nga faqja)
-050070000300002000700508002000000090509040020000000456800000000010007060000050009

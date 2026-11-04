@@ -220,28 +220,3 @@ Shembull i dytë: zgjidhja e enigmës Easy (Wikipedia).
 3. **Backtracking-u është vendimtar.** Për enigmën Hard (Inkala), pema e plotë ka ~2 × 10^57 nyje, ndërsa BFS me prerje gjeneron vetëm ~2 × 10^6. Pa prerje, BFS do të ishte i pamundur.
 4. **BFS kundrejt DFS:** për Sudoku, DFS është zakonisht më i mirë, sepse zgjidhja është në nivelin më të thellë dhe DFS shkon drejt e atje. BFS duhet të përfundojë së pari pothuajse të gjitha nivelet e mëparshme. Memoria e BFS (deri në ~360,000 gjendje në frontier) është shumë më e madhe se ajo e DFS, që është O(d) = O(81). Kjo konfirmon analizën teorike: **BFS përshtatet kur zgjidhja është e cekët, DFS kur zgjidhja është thellë dhe pema e fundme.**
 5. Programi ka kufi memorieje (`--max-frontier`, default 6 milion gjendje), që BFS të mos e konsumojë gjithë RAM-in për enigma ekstreme.
-
-## 8. Zgjerim: variantet e Sudoku-s nga sudoku-space.com
-
-Faqja e detyrës ofron edhe variante të Sudoku-s. Në modelin tonë një variant ndryshon **vetëm bashkësinë e constraints** (njësitë *AllDifferent*), ndërsa variablat, domain-et, BFS dhe objective function mbeten të njëjta. Prandaj programi i mbështet me opsionin `--variant`:
-
-| Varianti | Constraints shtesë | Njësi | Peers për qeli |
-|---|---|---:|---:|
-| `classic` | – | 27 | 20 |
-| `x` (X-Sudoku) | 2 diagonalet kryesore: `AllDiff` | 29 | 20–26 |
-| `hyper` (Hyper Sudoku) | 4 rajone shtesë 3×3 (rreshtat 2–4 / 6–8 × kolonat 2–4 / 6–8) | 31 | 20–26 |
-
-Enigmat janë transkriptuar nga faqja ([`puzzles/variant_x.txt`](puzzles/variant_x.txt), [`puzzles/variant_hyper.txt`](puzzles/variant_hyper.txt)). Që të dyja kanë **zgjidhje unike** sipas rregullave të variantit. Kjo konfirmon edhe saktësinë e transkriptimit.
-
-| Varianti | të dhëna | BFS nyje | BFS max frontier | Koha | f(s) |
-|---|---:|---:|---:|---:|---:|
-| X-Sudoku | 22 | 55,105 | 5,626 | 0.09 s | 0 |
-| Hyper Sudoku | 23 | 6,897 | 1,682 | 0.01 s | 0 |
-
-```bash
-python sudoku_bfs.py --variant x
-python sudoku_bfs.py --variant hyper
-python sudoku_bfs.py --variant x --analyze
-```
-
-Constraints shtesë **zvogëlojnë** pemën e kërkimit, sepse më shumë degë priten herët. Hyper Sudoku, edhe pse ka vetëm 23 të dhëna, kërkoi vetëm 6,897 nyje. Variantet *Even/Odd*, *Stairstep* (rajone të parregullta), *Samurai* (5 tabela të mbivendosura) dhe *16×16* nuk janë përfshirë. Megjithatë, të njëjtin model mund t'i mbulojë duke ndryshuar domain-et ose njësitë.

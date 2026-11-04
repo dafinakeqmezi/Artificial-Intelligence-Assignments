@@ -259,3 +259,40 @@ Ky kërkim është **i plotë vetëm brenda orareve G-invariante**. Gjen zgjidhj
    - Renditja *lojtar-pas-lojtari* i "përzien" gjysmat herët (java 4 në tabelën më lart) dhe shmang këtë kurth.
 3. **Thyerja e simetrive** zvogëlon hapësirën R4 me faktorin ≈ `P · (w−1)!` (≈ 2.15 × 10^25 për 8-4-10), pa humbur zgjidhje.
 4. Për instancat e vogla (3-2-5 dhe 3-3-4, ky i fundit është struktura e planit afin AG(2,3)), DFS gjen orarin optimal (`w` = kufiri i sipërm) menjëherë.
+
+## 8. Përgjigjet e pyetjeve të detyrës
+
+### Pyetja 1: Për sa javë mund të luajnë 32 lojtarë në grupe me nga 4, pa u takuar dy lojtarë më shumë se një herë?
+
+**Përgjigjja: 10 javë.**
+
+- **Pse jo më shumë?** Çdo javë lojtari takon 3 lojtarë të rinj, dhe gjithsej ka 31 lojtarë të tjerë. Pas 10 javësh ka takuar 30 prej tyre, prandaj java e 11-të do të kërkonte 3 të rinj, ndërsa ka mbetur vetëm 1. Kufiri `⌊31/3⌋ = 10` nuk mund të kapërcehet.
+- **Pse saktësisht 10?** Orari 10-javor ekziston: u gjet nga DFS me backtracking (seksioni 7.2) dhe u verifikua me `f(s) = 0`.
+- Java 1 e shembullit në tekstin e detyrës (`0,1,2,3 | 4,5,22,23 | 6,7,20,21 | 8,25,26,27 | 9,10,11,24 | 12,13,15,30 | 14,28,29,31 | 16,17,18,19`) është java 1 e orarit të njohur 10-javor të Aguado-s (2004). Edhe ai orar kontrollohet me programin tonë dhe del `f(s) = 0` ([`literatura_aguado_2004.txt`](literatura_aguado_2004.txt)).
+
+### Pyetja 2: A është e mundur të planifikohen n = g × p lojtarë në g grupe me p lojtarë për w javë, pa u takuar dy lojtarë më shumë se një herë?
+
+**Përgjigjja: varet nga `g`, `p` dhe `w`. Nuk është gjithmonë e mundur.**
+
+1. **Kusht i nevojshëm:** `w ≤ ⌊(n − 1)/(p − 1)⌋`, me të njëjtin argument si më lart. Për `w` më të madh, përgjigjja është gjithmonë **jo**.
+2. **Kushti nuk është i mjaftueshëm.** Kufiri nuk arrihet gjithmonë. DFS me backtracking e vërteton këtë për instancat e vogla: kur DFS e shteron gjithë pemën pa gjetur zgjidhje (statusi `NUK KA ZGJIDHJE`), kjo është **provë** që zgjidhja nuk ekziston. Thyerja e simetrive nuk humb asnjë zgjidhje, prandaj kërkimi mbetet i plotë.
+3. **Për një instancë konkrete**, përgjigjja jepet nga programi: `python social_golfers_dfs.py -g G -p P` provon `w = 1, 2, …` deri te kufiri.
+
+Rezultatet e DFS (`python social_golfers_dfs.py -g G -p P`, time-limit 60 s):
+
+| Instanca g-p | n | Kufiri `⌊(n−1)/(p−1)⌋` | Maksimumi i gjetur nga DFS | Kufiri arrihet? |
+|---|---:|---:|---:|---|
+| 2-2 | 4 | 3 | 3 | po |
+| 2-3 | 6 | 2 | **1** (w = 2: e vërtetuar e pamundur, 3 nyje) | **jo** |
+| 3-2 | 6 | 5 | 5 | po |
+| 3-3 | 9 | 4 | 4 | po |
+| 4-2 | 8 | 7 | 7 | po |
+| 4-3 | 12 | 5 | **4** (w = 5: e vërtetuar e pamundur, 229,790 nyje) | **jo** |
+| 4-4 | 16 | 5 | 5 | po |
+| 5-3 | 15 | 7 | 7 (problemi klasik i Kirkman-it, 15 vajzat e shkollës) | po |
+| 5-4 | 20 | 6 | ≥ 2 (w = 3 nuk përfundoi brenda 60 s) | i pavendosur nga DFS |
+| **8-4** | **32** | **10** | **10** (seksioni 7.2) | **po** |
+
+Shembull i thjeshtë pse 2-3 nuk arrin kufirin: java 1 i ndan 6 lojtarët në `{0,1,2}` dhe `{3,4,5}`. Çdo grup me 3 lojtarë në javën 2 përmban, sipas parimit të kafazit të pëllumbave, të paktën 2 lojtarë nga i njëjti grup i javës 1, të cilët janë takuar tashmë. Prandaj java 2 është e pamundur, dhe DFS e vërteton këtë pas vetëm 3 nyjeve.
+
+**Përfundimi:** problemi i përgjithshëm është problem vendimi (*decision problem*). Përgjigjja "po" vërtetohet duke gjetur një orar me `f(s) = 0`, ndërsa përgjigjja "jo" vërtetohet duke shteruar hapësirën e kërkimit. DFS me backtracking i bën të dyja për instancat e vogla. Për instancat e mëdha (p.sh. 5-4 me w ≥ 3), hapësira është shumë e madhe për t'u shteruar brenda kohës së dhënë. Prandaj nevojiten reprezentime më të mira, si ai simetrik në 7.2, ose rezultate nga teoria e dizajneve kombinatorike.
