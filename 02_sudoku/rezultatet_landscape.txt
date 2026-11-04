@@ -1,4 +1,10 @@
 
+[EASY] Burimi: sudoku-space.com (linku në tekstin e detyrës), shembulli "How to solve a Sudoku", Step 1
+   Qeliza bosh k (variablat)                     50
+   R1: 9^k  (çdo qeli bosh 1..9)                 5.154e47
+   R2: Π (m_r)!  (çdo rresht = permutacion)      1.101e23
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         5.798e47
+
 [EASY] Burimi: Wikipedia, artikulli "Sudoku" (shembulli standard)
    Qeliza bosh k (variablat)                     51
    R1: 9^k  (çdo qeli bosh 1..9)                 4.638e48

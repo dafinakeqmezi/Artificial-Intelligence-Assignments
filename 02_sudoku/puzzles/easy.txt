@@ -2,6 +2,8 @@
 # Kriteri (sipas sudoku-space.com, linku në tekstin e detyrës): zgjidhet plotësisht
 # vetëm me dy teknikat bazë "cross-hatching" dhe "counting", me >= 30 numra të dhënë.
 # Formati: 81 karaktere, rresht pas rreshti; 0 ose . = qeli bosh
+# Burimi: sudoku-space.com (linku në tekstin e detyrës), shembulli "How to solve a Sudoku", Step 1
+000900728278003010090000640050060200006000300010050000100706034000504000709100805
 # Burimi: Wikipedia, artikulli "Sudoku" (shembulli standard)
 530070000600195000098000060800060003400803001700020006060000280000419005000080079
 # Burimi: Project Euler, Problem 96 (Grid 01)

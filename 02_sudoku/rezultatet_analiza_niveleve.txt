@@ -1,5 +1,6 @@
 Niveli   të dh.  zgjidhje  counting  cross-h.  mbeten   klasifikimi  burimi
 ----------------------------------------------------------------------------------------------------
+easy         31 1 (unike)        19        31       0   easy      ✓  Burimi: sudoku-space.com (linku në tekst
 easy         30 1 (unike)        13        38       0   easy      ✓  Burimi: Wikipedia, artikulli "Sudoku" (s
 easy         32 1 (unike)        10        39       0   easy      ✓  Burimi: Project Euler, Problem 96 (Grid 
 easy         30 1 (unike)        13        38       0   easy      ✓  Burimi: Project Euler, Problem 96 (Grid 

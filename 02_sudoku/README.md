@@ -24,10 +24,11 @@ Nivelet përcaktohen në mënyrë objektive me këto dy teknika (`python sudoku_
 | **Medium** | Zgjidhet ende vetëm me *counting* + *cross-hatching*, por me 22–29 numra të dhënë, pra më shumë hapa. |
 | **Hard** | **Nuk** zgjidhet me këto dy teknika. Kërkon kërkim (provë-gabim). |
 
-Rezultati i analizës për 10 enigmat. Të gjitha kanë **zgjidhje unike**, të verifikuar me numërues zgjidhjesh.
+Rezultati i analizës për 11 enigmat. Të gjitha kanë **zgjidhje unike**, të verifikuar me numërues zgjidhjesh.
 
 | Niveli | të dhëna | hapa *counting* | hapa *cross-hatching* | qeli që mbeten | Burimi |
 |---|---:|---:|---:|---:|---|
+| Easy | 31 | 19 | 31 | 0 | **sudoku-space.com, shembulli "How to solve a Sudoku" (Step 1)** |
 | Easy | 30 | 13 | 38 | 0 | Wikipedia, shembulli standard |
 | Easy | 32 | 10 | 39 | 0 | Project Euler 96, Grid 01 |
 | Easy | 30 | 13 | 38 | 0 | Project Euler 96, Grid 02 |
@@ -101,6 +102,7 @@ Rezultati i `python sudoku_bfs.py --landscape`:
 
 | Niveli | Enigma | të dhëna | k (bosh) | R1: `9^k` | R2: `Π (m_r)!` | Nyjet e pemës së plotë `Σ_{i=0..k} 9^i` |
 |---|---|---:|---:|---:|---:|---:|
+| Easy | sudoku-space.com (Step 1) | 31 | 50 | 5.154e47 | 1.101e23 | 5.798e47 |
 | Easy | Wikipedia | 30 | 51 | 4.638e48 | 2.407e23 | 5.218e48 |
 | Easy | Project Euler 96, Grid 01 | 32 | 49 | 5.726e46 | 7.802e21 | 6.442e46 |
 | Easy | Project Euler 96, Grid 02 | 30 | 51 | 4.638e48 | 5.617e23 | 5.218e48 |
@@ -114,7 +116,7 @@ Rezultati i `python sudoku_bfs.py --landscape`:
 
 (`m_r` = numri i qelive bosh në rreshtin `r`.)
 
-Krahasim: numri i **të gjitha** tabelave valide 9×9 është 6,670,903,752,021,072,936,960 ≈ 6.67 × 10^21 (Felgenhauer & Jarvis, 2005; e njëjta shifër jepet edhe në sudoku-space.com). Çdo enigmë e mirë ka **saktësisht një** zgjidhje. Kjo u verifikua për të 10 enigmat me `count_solutions()` (`--analyze`). Pra ka 1 zgjidhje ndër ~10^48–10^61 gjendje.
+Krahasim: numri i **të gjitha** tabelave valide 9×9 është 6,670,903,752,021,072,936,960 ≈ 6.67 × 10^21 (Felgenhauer & Jarvis, 2005; e njëjta shifër jepet edhe në sudoku-space.com). Çdo enigmë e mirë ka **saktësisht një** zgjidhje. Kjo u verifikua për të 11 enigmat me `count_solutions()` (`--analyze`). Pra ka 1 zgjidhje ndër ~10^48–10^61 gjendje.
 
 ### 5.2 Pema e kërkimit dhe kompleksiteti i BFS
 
@@ -161,10 +163,11 @@ python sudoku_bfs.py --analyze            # uniciteti + niveli sipas counting/cr
 
 ## 7. Rezultatet
 
-Të gjitha 10 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respekton numrat e dhënë.
+Të gjitha 11 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respekton numrat e dhënë.
 
 | Niveli | të dhëna | BFS nyje të gjeneruara | BFS degë të prera | BFS max frontier | BFS koha | DFS nyje | DFS koha |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| Easy (sudoku-space) | 31 | 4,665 | 37,309 | 490 | 0.008 s | 2,320 | 0.003 s |
 | Easy | 30 | 4,632 | 37,040 | 738 | 0.01 s | 4,209 | 0.01 s |
 | Easy | 32 | 929 | 7,417 | 146 | 0.003 s | 201 | 0.001 s |
 | Easy | 30 | 2,170 | 17,352 | 235 | 0.006 s | 295 | 0.001 s |
@@ -178,7 +181,23 @@ Të gjitha 10 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respek
 
 (Kohët ndryshojnë pak nga një ekzekutim në tjetrin. Numri i nyjeve është gjithmonë i njëjtë.)
 
-Shembull: zgjidhja e enigmës Easy (Wikipedia).
+Shembull: enigma e faqes **sudoku-space.com** (linku i detyrës). Faqja e zgjidh me *cross-hatching* dhe *counting* në 9 hapa. Zgjidhja që gjen BFS është **identike** me zgjidhjen e faqes në Step 9, dhe kjo u verifikua automatikisht.
+
+```
+. . . | 9 . . | 7 2 8      6 3 4 | 9 1 5 | 7 2 8
+2 7 8 | . . 3 | . 1 .      2 7 8 | 6 4 3 | 5 1 9
+. 9 . | . . . | 6 4 .      5 9 1 | 2 7 8 | 6 4 3
+------+-------+------      ------+-------+------
+. 5 . | . 6 . | 2 . .      4 5 7 | 3 6 9 | 2 8 1
+. . 6 | . . . | 3 . .      9 8 6 | 4 2 1 | 3 5 7
+. 1 . | . 5 . | . . .      3 1 2 | 8 5 7 | 4 9 6
+------+-------+------      ------+-------+------
+1 . . | 7 . 6 | . 3 4      1 2 5 | 7 8 6 | 9 3 4
+. . . | 5 . 4 | . . .      8 6 3 | 5 9 4 | 1 7 2
+7 . 9 | 1 . . | 8 . 5      7 4 9 | 1 3 2 | 8 6 5
+```
+
+Shembull i dytë: zgjidhja e enigmës Easy (Wikipedia).
 
 ```
 5 3 . | . 7 . | . . .      5 3 4 | 6 7 8 | 9 1 2
@@ -201,3 +220,28 @@ Shembull: zgjidhja e enigmës Easy (Wikipedia).
 3. **Backtracking-u është vendimtar.** Për enigmën Hard (Inkala), pema e plotë ka ~2 × 10^57 nyje, ndërsa BFS me prerje gjeneron vetëm ~2 × 10^6. Pa prerje, BFS do të ishte i pamundur.
 4. **BFS kundrejt DFS:** për Sudoku, DFS është zakonisht më i mirë, sepse zgjidhja është në nivelin më të thellë dhe DFS shkon drejt e atje. BFS duhet të përfundojë së pari pothuajse të gjitha nivelet e mëparshme. Memoria e BFS (deri në ~360,000 gjendje në frontier) është shumë më e madhe se ajo e DFS, që është O(d) = O(81). Kjo konfirmon analizën teorike: **BFS përshtatet kur zgjidhja është e cekët, DFS kur zgjidhja është thellë dhe pema e fundme.**
 5. Programi ka kufi memorieje (`--max-frontier`, default 6 milion gjendje), që BFS të mos e konsumojë gjithë RAM-in për enigma ekstreme.
+
+## 8. Zgjerim: variantet e Sudoku-s nga sudoku-space.com
+
+Faqja e detyrës ofron edhe variante të Sudoku-s. Në modelin tonë një variant ndryshon **vetëm bashkësinë e constraints** (njësitë *AllDifferent*), ndërsa variablat, domain-et, BFS dhe objective function mbeten të njëjta. Prandaj programi i mbështet me opsionin `--variant`:
+
+| Varianti | Constraints shtesë | Njësi | Peers për qeli |
+|---|---|---:|---:|
+| `classic` | – | 27 | 20 |
+| `x` (X-Sudoku) | 2 diagonalet kryesore: `AllDiff` | 29 | 20–26 |
+| `hyper` (Hyper Sudoku) | 4 rajone shtesë 3×3 (rreshtat 2–4 / 6–8 × kolonat 2–4 / 6–8) | 31 | 20–26 |
+
+Enigmat janë transkriptuar nga faqja ([`puzzles/variant_x.txt`](puzzles/variant_x.txt), [`puzzles/variant_hyper.txt`](puzzles/variant_hyper.txt)). Që të dyja kanë **zgjidhje unike** sipas rregullave të variantit. Kjo konfirmon edhe saktësinë e transkriptimit.
+
+| Varianti | të dhëna | BFS nyje | BFS max frontier | Koha | f(s) |
+|---|---:|---:|---:|---:|---:|
+| X-Sudoku | 22 | 55,105 | 5,626 | 0.09 s | 0 |
+| Hyper Sudoku | 23 | 6,897 | 1,682 | 0.01 s | 0 |
+
+```bash
+python sudoku_bfs.py --variant x
+python sudoku_bfs.py --variant hyper
+python sudoku_bfs.py --variant x --analyze
+```
+
+Constraints shtesë **zvogëlojnë** pemën e kërkimit, sepse më shumë degë priten herët. Hyper Sudoku, edhe pse ka vetëm 23 të dhëna, kërkoi vetëm 6,897 nyje. Variantet *Even/Odd*, *Stairstep* (rajone të parregullta), *Samurai* (5 tabela të mbivendosura) dhe *16×16* nuk janë përfshirë. Megjithatë, të njëjtin model mund t'i mbulojë duke ndryshuar domain-et ose njësitë.

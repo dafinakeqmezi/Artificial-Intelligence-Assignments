@@ -21,6 +21,8 @@ Përdorimi:
     python sudoku_bfs.py --puzzle 53..7....6..195...  (81 karaktere)
     python sudoku_bfs.py --compare               # krahaso BFS me DFS-backtracking
     python sudoku_bfs.py --landscape             # llogarit landscape për secilën enigmë
+    python sudoku_bfs.py --analyze               # uniciteti + niveli (counting/cross-hatching)
+    python sudoku_bfs.py --variant x             # X-Sudoku (zgjerim; edhe: --variant hyper)
 """
 
 from __future__ import annotations
@@ -39,17 +41,34 @@ HERE = Path(__file__).resolve().parent
 LEVELS = ("easy", "medium", "hard")
 DIGITS = range(1, 10)
 
-# PEERS[c] = qelizat që ndajnë rresht, kolonë ose kutie me qelinë c (20 për secilën)
+# UNITS = njësitë AllDifferent; PEERS[c] = qelitë që ndajnë të paktën një njësi me c.
+# Klasike: 9 rreshta + 9 kolona + 9 kuti = 27 njësi (20 peers për qeli).
+# Variantet nga sudoku-space.com (zgjerim, opsioni --variant):
+#   x     : + 2 diagonalet kryesore                      (X-Sudoku)
+#   hyper : + 4 kuti shtesë 3x3 me fillim në (1,1), (1,5), (5,1), (5,5)   (Hyper Sudoku)
+VARIANTS = ("classic", "x", "hyper")
 PEERS: list[tuple[int, ...]] = []
-UNITS: list[list[int]] = []          # 9 rreshta + 9 kolona + 9 kuti = 27 njësi
-for _c in range(81):
-    _r, _k = divmod(_c, 9)
-    PEERS.append(tuple(j for j in range(81) if j != _c and (
-        j // 9 == _r or j % 9 == _k or (j // 27, (j % 9) // 3) == (_r // 3, _k // 3))))
-UNITS += [[r * 9 + k for k in range(9)] for r in range(9)]
-UNITS += [[r * 9 + k for r in range(9)] for k in range(9)]
-UNITS += [[(br + r) * 9 + bk + k for r in range(3) for k in range(3)]
-          for br in (0, 3, 6) for bk in (0, 3, 6)]
+UNITS: list[list[int]] = []
+
+
+def set_variant(variant: str = "classic") -> None:
+    """Ndërton UNITS dhe PEERS për variantin e dhënë (ndryshon listat në vend)."""
+    units = [[r * 9 + k for k in range(9)] for r in range(9)]
+    units += [[r * 9 + k for r in range(9)] for k in range(9)]
+    units += [[(br + r) * 9 + bk + k for r in range(3) for k in range(3)]
+              for br in (0, 3, 6) for bk in (0, 3, 6)]
+    if variant == "x":
+        units += [[i * 9 + i for i in range(9)], [i * 9 + 8 - i for i in range(9)]]
+    elif variant == "hyper":
+        units += [[(br + r) * 9 + bk + k for r in range(3) for k in range(3)]
+                  for br in (1, 5) for bk in (1, 5)]
+    elif variant != "classic":
+        raise ValueError(variant)
+    UNITS[:] = units
+    PEERS[:] = [tuple(sorted({j for u in units if c in u for j in u} - {c})) for c in range(81)]
+
+
+set_variant("classic")
 
 
 # ---------------------------------------------------------------------------
@@ -357,6 +376,9 @@ def solve_and_report(name: str, puzzle: bytes, algo: str = "bfs", max_frontier: 
 def main():
     ap = argparse.ArgumentParser(description="Sudoku Solver - BFS me Backtracking")
     ap.add_argument("--level", choices=[*LEVELS, "all"], default="all")
+    ap.add_argument("--variant", choices=VARIANTS, default="classic",
+                    help="classic (default) | x (X-Sudoku) | hyper (Hyper Sudoku) - "
+                         "variantet nga sudoku-space.com; lexohen nga puzzles/variant_<v>.txt")
     ap.add_argument("--puzzle", help="enigmë si string me 81 karaktere (0 ose . = bosh)")
     ap.add_argument("--max-frontier", type=int, default=6_000_000,
                     help="kufiri i memories për queue-n e BFS (default 6,000,000 nyje)")
@@ -366,8 +388,11 @@ def main():
                     help="verifiko unicitetin dhe nivelin (counting + cross-hatching)")
     args = ap.parse_args()
 
+    set_variant(args.variant)
     if args.puzzle:
         items = [("custom", "Enigmë nga përdoruesi", parse(args.puzzle))]
+    elif args.variant != "classic":
+        items = [(args.variant, c, p) for c, p in load_level(f"variant_{args.variant}")]
     else:
         levels = LEVELS if args.level == "all" else (args.level,)
         items = [(lvl, c, p) for lvl in levels for c, p in load_level(lvl)]
@@ -380,7 +405,7 @@ def main():
             left, cnt, hatch = logic_solve(pz)
             nsol = count_solutions(pz)
             cls = classify(pz)
-            flag = "✓" if cls == lvl or lvl == "custom" else "✗"
+            flag = "✓" if cls == lvl or lvl not in LEVELS else "✗"
             print(f"{lvl:<8}{81 - pz.count(0):>7}{('1 (unike)' if nsol == 1 else '>1'):>10}"
                   f"{cnt:>10}{hatch:>10}{left:>8}   {cls:<10}{flag}  {comment[:40]}")
         return
