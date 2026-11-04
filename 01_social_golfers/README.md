@@ -193,7 +193,9 @@ python social_golfers_orbit_dfs.py --automorphisms literatura_aguado_2004.txt
 | 7 | zgjidhje | 201 | 8 | < 1 ms | – | – |
 | 8 | zgjidhje | 296 | 71 | 1 ms | – | – |
 | **9** | **zgjidhje** | **328** | 71 | 1–2 ms | – | – |
-| 10 | time-limit | 14.9 milion | 14.9 milion | 60 s | – | – |
+| 10 | time-limit | 15–31 milion* | 15–31 milion* | 60 s | – | – |
+
+\* Kufiri është kohor (60 s), prandaj numri i nyjeve varet nga shpejtësia e kompjuterit: 14.9 milion në një makinë, 31.4 milion në një tjetër. Në asnjë rast nuk u gjet zgjidhje për w = 10.
 
 **Orari i gjetur për 9 javë** (`f(s) = 0`, i verifikuar me `validate()`):
 
@@ -250,7 +252,7 @@ Ky kërkim është **i plotë vetëm brenda orareve G-invariante**. Gjen zgjidhj
 
 ### 7.3 Analiza
 
-1. **DFS me backtracking në reprezentimin bazë gjen 9 javë për 32 lojtarë në më pak se 2 ms**, por jo 10 javë: 14.9 milion nyje në 60 s, dhe 205 milion nyje në 15 min në një provë të veçantë. U provuan edhe renditje të rastësishme të vlerave me rinisje (*randomized restarts*, 4 × ~107 milion nyje) dhe kufizimi σ(x) = x+16, pa sukses. Me **reprezentimin simetrik** (7.2), DFS gjen optimumin prej **10 javësh**. Mësimi kryesor: te kërkimi i painformuar, **reprezentimi i problemit** përcakton madhësinë e pemës dhe shpesh ka më shumë rëndësi se vetë algoritmi.
+1. **DFS me backtracking në reprezentimin bazë gjen 9 javë për 32 lojtarë në më pak se 2 ms**, por jo 10 javë: 15–31 milion nyje në 60 s (varësisht nga kompjuteri), dhe 205 milion nyje në 15 min në një provë të veçantë. U provuan edhe renditje të rastësishme të vlerave me rinisje (*randomized restarts*, 4 × ~107 milion nyje) dhe kufizimi σ(x) = x+16, pa sukses. Me **reprezentimin simetrik** (7.2), DFS gjen optimumin prej **10 javësh**. Mësimi kryesor: te kërkimi i painformuar, **reprezentimi i problemit** përcakton madhësinë e pemës dhe shpesh ka më shumë rëndësi se vetë algoritmi.
 2. **Renditja e variablave ka efekt dramatik**, edhe pse të dyja renditjet janë statike dhe të painformuara:
    - Me renditjen *javë-pas-jave*, DFS i plotëson javët 2–5 në mënyrë "greedy", duke krijuar strukturën e dy gjysmave të ndara `{0..15}` dhe `{16..31}`. Pas 5 javësh, lojtari 0 i ka takuar të gjithë lojtarët 1..15, ndërsa lojtarët 16..31 janë takuar të gjithë me njëri-tjetrin. Prandaj java 6 është e pamundur.
    - Gabimi është bërë në javën 2, por *chronological backtracking* duhet të provojë së pari të gjitha alternativat e javëve 3–5. Ky është fenomeni i njohur **thrashing**.

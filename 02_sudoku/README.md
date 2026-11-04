@@ -177,7 +177,7 @@ Të gjitha 11 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respek
 | Medium | 24 | 127,437 | 1,019,480 | 22,090 | 0.2 s | 98,187 | 0.14 s |
 | Hard | 23 | 76,703 | 613,611 | 8,543 | 0.12 s | 10,008 | 0.02 s |
 | Hard | 21 | 2,068,781 | 16,550,233 | 356,812 | 3–7 s | 49,559 | 0.07–0.13 s |
-| Hard | 17 | 4,214,307 | 33,714,444 | 363,528 | 9–15 s | 3,252,581 | 8–10 s |
+| Hard | 17 | 4,214,307 | 33,714,444 | 363,528 | 7–15 s | 3,252,581 | 4.6–10 s |
 
 (Kohët ndryshojnë pak nga një ekzekutim në tjetrin. Numri i nyjeve është gjithmonë i njëjtë.)
 
