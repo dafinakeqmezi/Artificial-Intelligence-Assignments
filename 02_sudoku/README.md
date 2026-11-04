@@ -181,7 +181,7 @@ Të gjitha 11 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respek
 
 (Kohët ndryshojnë pak nga një ekzekutim në tjetrin. Numri i nyjeve është gjithmonë i njëjtë.)
 
-Shembull: enigma e faqes **sudoku-space.com** (linku i detyrës). Faqja e zgjidh me *cross-hatching* dhe *counting* në 9 hapa. Zgjidhja që gjen BFS është **identike** me zgjidhjen e faqes në Step 9, dhe kjo u verifikua automatikisht.
+Shembull: enigma e faqes **sudoku-space.com** (linku i detyrës). Faqja e zgjidh me *cross-hatching* dhe *counting* në 9 hapa. Zgjidhja që gjen BFS është **identike** me zgjidhjen e faqes: u krahasua me zgjidhjen e faqes në Step 9.
 
 ```
 . . . | 9 . . | 7 2 8      6 3 4 | 9 1 5 | 7 2 8
