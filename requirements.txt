@@ -1,0 +1,1 @@
+matplotlib>=3.5   # opsional: vetëm për figurat PNG të detyrës 4

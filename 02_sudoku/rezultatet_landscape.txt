@@ -1,0 +1,50 @@
+
+[EASY] Burimi: Wikipedia, artikulli "Sudoku" (shembulli standard)
+   Qeliza bosh k (variablat)                     51
+   R1: 9^k  (çdo qeli bosh 1..9)                 4.638e48
+   R2: Π (m_r)!  (çdo rresht = permutacion)      2.407e23
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         5.218e48
+
+[EASY] Burimi: Project Euler, Problem 96 (Grid 01)
+   Qeliza bosh k (variablat)                     49
+   R1: 9^k  (çdo qeli bosh 1..9)                 5.726e46
+   R2: Π (m_r)!  (çdo rresht = permutacion)      7.802e21
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         6.442e46
+
+[EASY] Burimi: Project Euler, Problem 96 (Grid 02)
+   Qeliza bosh k (variablat)                     51
+   R1: 9^k  (çdo qeli bosh 1..9)                 4.638e48
+   R2: Π (m_r)!  (çdo rresht = permutacion)      5.617e23
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         5.218e48
+
+[EASY] Burimi: Project Euler, Problem 96 (Grid 04)
+   Qeliza bosh k (variablat)                     51
+   R1: 9^k  (çdo qeli bosh 1..9)                 4.638e48
+   R2: Π (m_r)!  (çdo rresht = permutacion)      2.809e23
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         5.218e48
+
+[MEDIUM] Burimi: Project Euler, Problem 96 (Grid 03)
+   Qeliza bosh k (variablat)                     53
+   R1: 9^k  (çdo qeli bosh 1..9)                 3.757e50
+   R2: Π (m_r)!  (çdo rresht = permutacion)      1.376e25
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         4.227e50
+
+[MEDIUM] Enigmë me 23 numra të dhënë
+   Qeliza bosh k (variablat)                     58
+   R1: 9^k  (çdo qeli bosh 1..9)                 2.219e55
+   R2: Π (m_r)!  (çdo rresht = permutacion)      1.248e29
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         2.496e55
+
+[HARD] Burimi: Arto Inkala (2012), "World's hardest Sudoku" - 21 numra të dhënë
+   Qeliza bosh k (variablat)                     60
+   R1: 9^k  (çdo qeli bosh 1..9)                 1.797e57
+   R2: Π (m_r)!  (çdo rresht = permutacion)      6.992e30
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         2.022e57
+
+[HARD] Enigmë minimale me 17 numra të dhënë (minimumi i mundshëm për zgjidhje unike)
+   Qeliza bosh k (variablat)                     64
+   R1: 9^k  (çdo qeli bosh 1..9)                 1.179e61
+   R2: Π (m_r)!  (çdo rresht = permutacion)      2.467e34
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         1.326e61
+
+Referencë: numri i të gjitha tabelave valide 9x9 = 6,670,903,752,021,072,936,960 ≈ 6.671e21 (Felgenhauer & Jarvis, 2005)

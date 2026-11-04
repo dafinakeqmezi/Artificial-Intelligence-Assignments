@@ -1,0 +1,35 @@
+
+=== IDDFS  n = 5, simetria = reduced, renditja e vlerave = natural ===
+   limit =   0: nyje në këtë iteracion =            1   (gjithsej 1)
+   limit =   1: nyje në këtë iteracion =            5   (gjithsej 6)
+   limit =   2: nyje në këtë iteracion =           14   (gjithsej 20)
+   limit =   3: nyje në këtë iteracion =           28   (gjithsej 48)
+   limit =   4: nyje në këtë iteracion =           39   (gjithsej 87)
+   limit =   5: nyje në këtë iteracion =           64   (gjithsej 151)
+   limit =   6: nyje në këtë iteracion =          125   (gjithsej 276)
+   limit =   7: nyje në këtë iteracion =          201   (gjithsej 477)
+   limit =   8: nyje në këtë iteracion =          247   (gjithsej 724)
+   limit =   9: nyje në këtë iteracion =          323   (gjithsej 1,047)
+   limit =  10: nyje në këtë iteracion =          433   (gjithsej 1,480)
+   limit =  11: nyje në këtë iteracion =          569   (gjithsej 2,049)
+   limit =  12: nyje në këtë iteracion =          625   (gjithsej 2,674)
+   limit =  13: nyje në këtë iteracion =          681   (gjithsej 3,355)
+   limit =  14: nyje në këtë iteracion =          737   (gjithsej 4,092)
+   limit =  15: nyje në këtë iteracion =          793   (gjithsej 4,885)
+   limit =  16: nyje në këtë iteracion =           29   (gjithsej 4,914)
+Statusi: U GJET | nyje = 4,914 | backtracks = 4,881 | koha = 0.008s
+   1 2 3 4 5
+   2 1 4 5 3
+   3 4 5 1 2
+   4 5 2 3 1
+   5 3 1 2 4
+   Objective f(s) = 0 | katror latin valid = True
+
+=== BACKTRACKING  n = 5, simetria = reduced, renditja e vlerave = natural ===
+Statusi: U GJET | nyje = 29 | backtracks = 12 | koha = 0.000s
+   1 2 3 4 5
+   2 1 4 5 3
+   3 4 5 1 2
+   4 5 2 3 1
+   5 3 1 2 4
+   Objective f(s) = 0 | katror latin valid = True

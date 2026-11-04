@@ -1,0 +1,56 @@
+Landscape për n = 3:
+   R1: n^(n²)  (çdo qeli 1..n)                          19,683
+   R2: (n!)^n  (çdo rresht permutacion)                 216
+   R2 + rreshti i parë fiks: (n!)^(n-1)                 36
+   Nyjet e pemës së plotë (b=n, d=n²): Σ n^i            29,524
+   Nyjet që IDDFS gjeneron pa prerje: Σ (d+1-i)·n^i     44,281
+   Zgjidhje (katrorë latinë) L(n)                       12
+   Katrorë latinë të reduktuar R(n)                     1
+
+Landscape ekzakt mbi R2 ((n!)^n = 216 gjendje):
+   f =  0:       12 ( 5.556%)
+   f =  2:      108 (50.000%)
+   f =  3:       36 (16.667%)
+   f =  4:       54 (25.000%)
+   f =  6:        6 ( 2.778%)
+
+Landscape për n = 4:
+   R1: n^(n²)  (çdo qeli 1..n)                          4.295e9
+   R2: (n!)^n  (çdo rresht permutacion)                 331,776
+   R2 + rreshti i parë fiks: (n!)^(n-1)                 13,824
+   Nyjet e pemës së plotë (b=n, d=n²): Σ n^i            5.727e9
+   Nyjet që IDDFS gjeneron pa prerje: Σ (d+1-i)·n^i     7.635e9
+   Zgjidhje (katrorë latinë) L(n)                       576
+   Katrorë latinë të reduktuar R(n)                     4
+
+Landscape ekzakt mbi R2 ((n!)^n = 331,776 gjendje):
+   f =  0:      576 ( 0.174%)
+   f =  2:   13,824 ( 4.167%)
+   f =  3:   23,040 ( 6.944%)
+   f =  4:   88,128 (26.562%)
+   f =  5:   72,576 (21.875%)
+   f =  6:   88,704 (26.736%)
+   f =  7:   27,648 ( 8.333%)
+   f =  8:   14,904 ( 4.492%)
+   f =  9:    1,344 ( 0.405%)
+   f = 10:    1,008 ( 0.304%)
+   f = 12:       24 ( 0.007%)
+
+Landscape për n = 5:
+   R1: n^(n²)  (çdo qeli 1..n)                          2.980e17
+   R2: (n!)^n  (çdo rresht permutacion)                 2.488e10
+   R2 + rreshti i parë fiks: (n!)^(n-1)                 2.074e8
+   Nyjet e pemës së plotë (b=n, d=n²): Σ n^i            3.725e17
+   Nyjet që IDDFS gjeneron pa prerje: Σ (d+1-i)·n^i     4.657e17
+   Zgjidhje (katrorë latinë) L(n)                       161,280
+   Katrorë latinë të reduktuar R(n)                     56
+
+Landscape për n = 6:
+   R1: n^(n²)  (çdo qeli 1..n)                          1.031e28
+   R2: (n!)^n  (çdo rresht permutacion)                 1.393e17
+   R2 + rreshti i parë fiks: (n!)^(n-1)                 1.935e14
+   Nyjet e pemës së plotë (b=n, d=n²): Σ n^i            1.238e28
+   Nyjet që IDDFS gjeneron pa prerje: Σ (d+1-i)·n^i     1.485e28
+   Zgjidhje (katrorë latinë) L(n)                       8.129e8
+   Katrorë latinë të reduktuar R(n)                     9,408
+

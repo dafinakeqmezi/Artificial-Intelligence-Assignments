@@ -1,0 +1,36 @@
+
+=== IDDFS  n = 6, simetria = reduced, renditja e vlerave = natural ===
+   limit =   0: nyje në këtë iteracion =            1   (gjithsej 1)
+   limit =   1: nyje në këtë iteracion =            6   (gjithsej 7)
+   limit =   2: nyje në këtë iteracion =           22   (gjithsej 29)
+   limit =   3: nyje në këtë iteracion =           61   (gjithsej 90)
+   limit =   4: nyje në këtë iteracion =          125   (gjithsej 215)
+   limit =   5: nyje në këtë iteracion =          178   (gjithsej 393)
+   limit =   6: nyje në këtë iteracion =          348   (gjithsej 741)
+   limit =   7: nyje në këtë iteracion =          911   (gjithsej 1,652)
+   limit =   8: nyje në këtë iteracion =        2,057   (gjithsej 3,709)
+   limit =   9: nyje në këtë iteracion =        3,611   (gjithsej 7,320)
+   limit =  10: nyje në këtë iteracion =        4,675   (gjithsej 11,995)
+   limit =  11: nyje në këtë iteracion =        7,307   (gjithsej 19,302)
+   limit =  12: nyje në këtë iteracion =       12,967   (gjithsej 32,269)
+   limit =  13: nyje në këtë iteracion =       24,083   (gjithsej 56,352)
+   limit =  14: nyje në këtë iteracion =       36,123   (gjithsej 92,475)
+   limit =  15: nyje në këtë iteracion =       42,675   (gjithsej 135,150)
+   limit =  16: nyje në këtë iteracion =       54,083   (gjithsej 189,233)
+   limit =  17: nyje në këtë iteracion =       71,491   (gjithsej 260,724)
+   limit =  18: nyje në këtë iteracion =       93,379   (gjithsej 354,103)
+   limit =  19: nyje në këtë iteracion =      116,467   (gjithsej 470,570)
+   limit =  20: nyje në këtë iteracion =      125,875   (gjithsej 596,445)
+   limit =  21: nyje në këtë iteracion =      135,283   (gjithsej 731,728)
+   limit =  22: nyje në këtë iteracion =      144,691   (gjithsej 876,419)
+   limit =  23: nyje në këtë iteracion =      154,099   (gjithsej 1,030,518)
+   limit =  24: nyje në këtë iteracion =      163,507   (gjithsej 1,194,025)
+   limit =  25: nyje në këtë iteracion =           52   (gjithsej 1,194,077)
+Statusi: U GJET | nyje = 1,194,077 | backtracks = 1,194,026 | koha = 2.560s
+   1 2 3 4 5 6
+   2 1 4 3 6 5
+   3 4 5 6 1 2
+   4 3 6 5 2 1
+   5 6 1 2 3 4
+   6 5 2 1 4 3
+   Objective f(s) = 0 | katror latin valid = True

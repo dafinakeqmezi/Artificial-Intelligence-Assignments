@@ -1,0 +1,30 @@
+Landscape për g=8, p=4, w=10 (n=32):
+  R1: slot -> lojtar (n^(n*w))                       10^481.6
+  R2: permutacion për javë ((n!)^w)                  10^354.2
+  R3: lojtar -> grup (g^(n*w))                       9.745e288
+  R4: ndarje e pa-renditur për javë (P^w)            5.366e197
+  R4 + java 1 fikse + javët pa rend (C(P-1, w-1))    2.494e172
+  P = n!/((p!)^g * g!)  (ndarje për një javë)        5.929e19
+  Kufiri i sipërm i javëve floor((n-1)/(p-1)) = 10
+Landscape për g=3, p=2, w=5 (n=6):
+  R1: slot -> lojtar (n^(n*w))                       2.211e23
+  R2: permutacion për javë ((n!)^w)                  1.935e14
+  R3: lojtar -> grup (g^(n*w))                       2.059e14
+  R4: ndarje e pa-renditur për javë (P^w)            759,375
+  R4 + java 1 fikse + javët pa rend (C(P-1, w-1))    1,001
+  P = n!/((p!)^g * g!)  (ndarje për një javë)        15
+  Kufiri i sipërm i javëve floor((n-1)/(p-1)) = 5
+
+Landscape ekzakt (enumerim i plotë) për g=3, p=2, w=5:
+  f =  0:        720 gjendje ( 0.095%)
+  f =  2:     32,400 gjendje ( 4.267%)
+  f =  3:     64,800 gjendje ( 8.533%)
+  f =  4:    210,600 gjendje (27.733%)
+  f =  5:    192,240 gjendje (25.316%)
+  f =  6:    177,600 gjendje (23.388%)
+  f =  7:     48,600 gjendje ( 6.400%)
+  f =  8:     29,250 gjendje ( 3.852%)
+  f =  9:      1,800 gjendje ( 0.237%)
+  f = 10:      1,350 gjendje ( 0.178%)
+  f = 12:         15 gjendje ( 0.002%)
+  Gjithsej: 759,375

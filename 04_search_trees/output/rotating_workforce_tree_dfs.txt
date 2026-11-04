@@ -1,0 +1,58 @@
+#0 ....... / ....... / .......
+└── [-DN] → #1 -...... / D...... / N......
+    └── [-DN] → #7 --..... / DD..... / NN.....
+        ├── [-DN] → #43 ---.... / DDD.... / NNN....  [ilegale]
+        ├── [-ND] → #44 ---.... / DDN.... / NND....  [ilegale]
+        ├── [D-N] → #45 --D.... / DD-.... / NNN....
+        │   ├── [-DN] → #187 --D-... / DD-D... / NNNN...  [ilegale]
+        │   ├── [-ND] → #188 --D-... / DD-N... / NNND...  [ilegale]
+        │   ├── [D-N] → #189 --DD... / DD--... / NNNN...  [ilegale]
+        │   ├── [DN-] → #190 --DD... / DD-N... / NNN-...
+        │   │   ├── [-DN] → #583 --DD-.. / DD-ND.. / NNN-N..  [ilegale]
+        │   │   ├── [-ND] → #584 --DD-.. / DD-NN.. / NNN-D..  [ilegale]
+        │   │   ├── [D-N] → #585 --DDD.. / DD-N-.. / NNN-N..  [ilegale]
+        │   │   ├── [DN-] → #586 --DDD.. / DD-NN.. / NNN--..
+        │   │   │   ├── [-DN] → #1195 --DDD-. / DD-NND. / NNN--N.  [ilegale]
+        │   │   │   ├── [-ND] → #1196 --DDD-. / DD-NNN. / NNN--D.  [rrugë pa dalje]
+        │   │   │   ├── [D-N] → #1197 --DDDD. / DD-NN-. / NNN--N.  [ilegale]
+        │   │   │   ├── [DN-] → #1198 --DDDD. / DD-NNN. / NNN---.  [ilegale]
+        │   │   │   ├── [N-D] → #1199 --DDDN. / DD-NN-. / NNN--D.  [ilegale]
+        │   │   │   └── [ND-] → #1200 --DDDN. / DD-NND. / NNN---.  [ilegale]
+        │   │   ├── [N-D] → #587 --DDN.. / DD-N-.. / NNN-D..  [ilegale]
+        │   │   └── [ND-] → #588 --DDN.. / DD-ND.. / NNN--..  [ilegale]
+        │   ├── [N-D] → #191 --DN... / DD--... / NNND...  [ilegale]
+        │   └── [ND-] → #192 --DN... / DD-D... / NNN-...
+        │       ├── [-DN] → #589 --DN-.. / DD-DD.. / NNN-N..  [ilegale]
+        │       ├── [-ND] → #590 --DN-.. / DD-DN.. / NNN-D..  [ilegale]
+        │       ├── [D-N] → #591 --DND.. / DD-D-.. / NNN-N..  [ilegale]
+        │       ├── [DN-] → #592 --DND.. / DD-DN.. / NNN--..  [ilegale]
+        │       ├── [N-D] → #593 --DNN.. / DD-D-.. / NNN-D..  [ilegale]
+        │       └── [ND-] → #594 --DNN.. / DD-DD.. / NNN--..
+        │           ├── [-DN] → #1201 --DNN-. / DD-DDD. / NNN--N.  [rrugë pa dalje]
+        │           ├── [-ND] → #1202 --DNN-. / DD-DDN. / NNN--D.  [rrugë pa dalje]
+        │           ├── [D-N] → #1203 --DNND. / DD-DD-. / NNN--N.  [ilegale]
+        │           ├── [DN-] → #1204 --DNND. / DD-DDN. / NNN---.  [ilegale]
+        │           ├── [N-D] → #1205 --DNNN. / DD-DD-. / NNN--D.  [ilegale]
+        │           └── [ND-] → #1206 --DNNN. / DD-DDD. / NNN---.  [ilegale]
+        └── [DN-] → #46 --D.... / DDN.... / NN-....
+            ├── [-DN] → #193 --D-... / DDND... / NN-N...  [ilegale]
+            ├── [-ND] → #194 --D-... / DDNN... / NN-D...  [ilegale]
+            ├── [D-N] → #195 --DD... / DDN-... / NN-N...
+            │   ├── [-DN] → #595 --DD-.. / DDN-D.. / NN-NN..  [ilegale]
+            │   ├── [-ND] → #596 --DD-.. / DDN-N.. / NN-ND..  [ilegale]
+            │   ├── [D-N] → #597 --DDD.. / DDN--.. / NN-NN..
+            │   │   ├── [-DN] → #1207 --DDD-. / DDN--D. / NN-NNN.  [rrugë pa dalje]
+            │   │   ├── [-ND] → #1208 --DDD-. / DDN--N. / NN-NND.  [ilegale]
+            │   │   ├── [D-N] → #1209 --DDDD. / DDN---. / NN-NNN.  [ilegale]
+            │   │   ├── [DN-] → #1210 --DDDD. / DDN--N. / NN-NN-.  [ilegale]
+            │   │   ├── [N-D] → #1211 --DDDN. / DDN---. / NN-NND.  [ilegale]
+            │   │   └── [ND-] → #1212 --DDDN. / DDN--D. / NN-NN-.  [ilegale]
+            │   ├── [DN-] → #598 --DDD.. / DDN-N.. / NN-N-..  [ilegale]
+            │   ├── [N-D] → #599 --DDN.. / DDN--.. / NN-ND..  [ilegale]
+            │   └── [ND-] → #600 --DDN.. / DDN-D.. / NN-N-..  [ilegale]
+            └── [DN-] → #196 --DD... / DDNN... / NN--...
+                ├── [-DN] → #601 --DD-.. / DDNND.. / NN--N..  [ilegale]
+                ├── [-ND] → #602 --DD-.. / DDNNN.. / NN--D..  [ilegale]
+                └── [D-N] → #603 --DDD.. / DDNN-.. / NN--N..
+                    └── [-DN] → #1213 --DDD-. / DDNN-D. / NN--NN.
+                        └── [-DN] → #2227 --DDD-- / DDNN-DD / NN--NNN  [GOAL]

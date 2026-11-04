@@ -1,0 +1,5 @@
+# Niveli HARD  (17-21 numra të dhënë)
+# Burimi: Arto Inkala (2012), "World's hardest Sudoku" - 21 numra të dhënë
+800000000003600000070090200050007000000045700000100030001000068008500010090000400
+# Enigmë minimale me 17 numra të dhënë (minimumi i mundshëm për zgjidhje unike)
+52...6.........7.13...........4..8..6......5...........418.........3..2...87.....
