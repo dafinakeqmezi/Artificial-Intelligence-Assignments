@@ -1,10 +1,45 @@
 # Detyra 2: Sudoku Solver, BFS me Backtracking
 
-**Literatura:** AIMA, kap. 3 (BFS, kompleksiteti) dhe kap. 6 (Sudoku si CSP, backtracking); Michalewicz & Fogel, kap. 1–3; Musliu, *Basic Concepts of Problem Solving* dhe *Uninformed Search*; Felgenhauer & Jarvis (2005), *Mathematics of Sudoku I*.
+**Literatura:** AIMA, kap. 3 (BFS, kompleksiteti) dhe kap. 6 (Sudoku si CSP, backtracking); Michalewicz & Fogel, kap. 1–3; Musliu, *Basic Concepts of Problem Solving* dhe *Uninformed Search*; Felgenhauer & Jarvis (2005), *Mathematics of Sudoku I*; [sudoku-space.com: What is Sudoku?](http://www.sudoku-space.com/sudoku.php) (linku në tekstin e detyrës).
 
 ## 1. Përshkrimi i problemit
 
 Sudoku është një tabelë 9×9 e ndarë në 9 kuti 3×3. Disa qeli janë të dhëna. Duhet të plotësohen qelitë bosh me numrat 1–9 ashtu që çdo numër të shfaqet **saktësisht një herë** në çdo rresht, në çdo kolonë dhe në çdo kuti 3×3. Programi zgjidh enigma në tri nivele: **Easy, Medium, Hard**.
+
+Sipas burimit të detyrës ([sudoku-space.com](http://www.sudoku-space.com/sudoku.php)):
+
+- Një Sudoku ka **të paktën 17** numra të dhënë, normalisht **22–30**.
+- Ekzistojnë **6,670,903,752,021,072,936,960** tabela të mundshme.
+- Për fillestarët përshkruhen dy teknika:
+  - **counting**: një qeli ka vetëm një numër të mundshëm
+  - **cross-hatching**: një numër ka vetëm një vend të mundshëm në rresht, kolonë ose rajon
+
+### 1.1 Kriteri i niveleve
+
+Nivelet përcaktohen në mënyrë objektive me këto dy teknika (`python sudoku_bfs.py --analyze`):
+
+| Niveli | Kriteri |
+|---|---|
+| **Easy** | Zgjidhet plotësisht vetëm me *counting* + *cross-hatching*, me ≥ 30 numra të dhënë. |
+| **Medium** | Zgjidhet ende vetëm me *counting* + *cross-hatching*, por me 22–29 numra të dhënë, pra më shumë hapa. |
+| **Hard** | **Nuk** zgjidhet me këto dy teknika. Kërkon kërkim (provë-gabim). |
+
+Rezultati i analizës për 10 enigmat. Të gjitha kanë **zgjidhje unike**, të verifikuar me numërues zgjidhjesh.
+
+| Niveli | të dhëna | hapa *counting* | hapa *cross-hatching* | qeli që mbeten | Burimi |
+|---|---:|---:|---:|---:|---|
+| Easy | 30 | 13 | 38 | 0 | Wikipedia, shembulli standard |
+| Easy | 32 | 10 | 39 | 0 | Project Euler 96, Grid 01 |
+| Easy | 30 | 13 | 38 | 0 | Project Euler 96, Grid 02 |
+| Easy | 30 | 12 | 39 | 0 | Project Euler 96, Grid 04 |
+| Medium | 28 | 12 | 41 | 0 | Project Euler 96, Grid 03 |
+| Medium | 25 | 19 | 37 | 0 | Grid 02 me 5 numra të hequr* |
+| Medium | 24 | 17 | 40 | 0 | Wikipedia me 6 numra të hequr* |
+| Hard | 23 | 0 | 2 | **56** | enigmë me 23 të dhëna |
+| Hard | 21 | 0 | 0 | **60** | Arto Inkala (2012), "World's hardest Sudoku" |
+| Hard | 17 | 0 | 3 | **61** | enigmë minimale me 17 të dhëna |
+
+\* Enigmat e derivuara u krijuan duke hequr numra të dhënë një nga një. Një numër hiqej vetëm nëse zgjidhja mbetej unike dhe e zgjidhshme vetëm me dy teknikat bazë.
 
 ## 2. Modelimi i problemit
 
@@ -21,7 +56,7 @@ Sudoku është një tabelë 9×9 e ndarë në 9 kuti 3×3. Disa qeli janë të d
 
 ### 2.2 Si CSP (AIMA, kap. 6.2.6)
 
-- **Variablat:** `X = {x_rc : qelia (r, c) është bosh}`, gjithsej `k` variabla. Për Easy, k = 49–51; për Hard, k = 60–64.
+- **Variablat:** `X = {x_rc : qelia (r, c) është bosh}`, gjithsej `k` variabla. Për Easy, k = 49–51; për Medium, k = 53–57; për Hard, k = 58–64.
 - **Domain:** `D(x_rc) = {1, …, 9}`. Qelitë e dhëna kanë domain me një vlerë.
 - **Hard constraints:** 27 constraints *AllDifferent*:
   - 9 rreshta: `AllDiff(x_r1, …, x_r9)`
@@ -71,13 +106,15 @@ Rezultati i `python sudoku_bfs.py --landscape`:
 | Easy | Project Euler 96, Grid 02 | 30 | 51 | 4.638e48 | 5.617e23 | 5.218e48 |
 | Easy | Project Euler 96, Grid 04 | 30 | 51 | 4.638e48 | 2.809e23 | 5.218e48 |
 | Medium | Project Euler 96, Grid 03 | 28 | 53 | 3.757e50 | 1.376e25 | 4.227e50 |
-| Medium | enigmë me 23 të dhëna | 23 | 58 | 2.219e55 | 1.248e29 | 2.496e55 |
+| Medium | Grid 02 me 5 numra të hequr | 25 | 56 | 2.739e53 | 5.945e27 | 3.081e53 |
+| Medium | Wikipedia me 6 numra të hequr | 24 | 57 | 2.465e54 | 2.774e28 | 2.773e54 |
+| Hard | enigmë me 23 të dhëna | 23 | 58 | 2.219e55 | 1.248e29 | 2.496e55 |
 | Hard | Arto Inkala (2012) | 21 | 60 | 1.797e57 | 6.992e30 | 2.022e57 |
 | Hard | enigmë minimale (17 të dhëna) | 17 | 64 | 1.179e61 | 2.467e34 | 1.326e61 |
 
 (`m_r` = numri i qelive bosh në rreshtin `r`.)
 
-Krahasim: numri i **të gjitha** tabelave valide 9×9 është 6,670,903,752,021,072,936,960 ≈ 6.67 × 10^21 (Felgenhauer & Jarvis, 2005). Çdo enigmë e mirë ka **saktësisht një** zgjidhje. Kjo u verifikua për të 8 enigmat me një numërues zgjidhjesh gjatë zhvillimit. Pra ka 1 zgjidhje ndër ~10^48–10^61 gjendje.
+Krahasim: numri i **të gjitha** tabelave valide 9×9 është 6,670,903,752,021,072,936,960 ≈ 6.67 × 10^21 (Felgenhauer & Jarvis, 2005; e njëjta shifër jepet edhe në sudoku-space.com). Çdo enigmë e mirë ka **saktësisht një** zgjidhje. Kjo u verifikua për të 10 enigmat me `count_solutions()` (`--analyze`). Pra ka 1 zgjidhje ndër ~10^48–10^61 gjendje.
 
 ### 5.2 Pema e kërkimit dhe kompleksiteti i BFS
 
@@ -119,11 +156,12 @@ python sudoku_bfs.py --level easy         # vetëm një nivel (easy | medium | h
 python sudoku_bfs.py --puzzle "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79"
 python sudoku_bfs.py --compare            # tabela BFS vs DFS
 python sudoku_bfs.py --landscape          # llogaritja e landscape
+python sudoku_bfs.py --analyze            # uniciteti + niveli sipas counting/cross-hatching
 ```
 
 ## 7. Rezultatet
 
-Të gjitha 8 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respekton numrat e dhënë.
+Të gjitha 10 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respekton numrat e dhënë.
 
 | Niveli | të dhëna | BFS nyje të gjeneruara | BFS degë të prera | BFS max frontier | BFS koha | DFS nyje | DFS koha |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -131,10 +169,14 @@ Të gjitha 8 enigmat u zgjidhën me BFS. Çdo zgjidhje ka `f(s) = 0` dhe respekt
 | Easy | 32 | 929 | 7,417 | 146 | 0.003 s | 201 | 0.001 s |
 | Easy | 30 | 2,170 | 17,352 | 235 | 0.006 s | 295 | 0.001 s |
 | Easy | 30 | 4,299 | 34,378 | 728 | 0.02 s | 1,683 | 0.007 s |
-| Medium | 28 | 22,919 | 183,337 | 3,616 | 0.07 s | 19,023 | 0.06 s |
-| Medium | 23 | 76,703 | 613,611 | 8,543 | 0.25 s | 10,008 | 0.04 s |
-| Hard | 21 | 2,068,781 | 16,550,233 | 356,812 | ~7 s | 49,559 | 0.13 s |
-| Hard | 17 | 4,214,307 | 33,714,444 | 363,528 | ~15 s | 3,252,581 | ~10 s |
+| Medium | 28 | 22,919 | 183,337 | 3,616 | 0.04 s | 19,023 | 0.03 s |
+| Medium | 25 | 58,077 | 464,608 | 7,987 | 0.09 s | 9,652 | 0.02 s |
+| Medium | 24 | 127,437 | 1,019,480 | 22,090 | 0.2 s | 98,187 | 0.14 s |
+| Hard | 23 | 76,703 | 613,611 | 8,543 | 0.12 s | 10,008 | 0.02 s |
+| Hard | 21 | 2,068,781 | 16,550,233 | 356,812 | 3–7 s | 49,559 | 0.07–0.13 s |
+| Hard | 17 | 4,214,307 | 33,714,444 | 363,528 | 9–15 s | 3,252,581 | 8–10 s |
+
+(Kohët ndryshojnë pak nga një ekzekutim në tjetrin. Numri i nyjeve është gjithmonë i njëjtë.)
 
 Shembull: zgjidhja e enigmës Easy (Wikipedia).
 
@@ -155,6 +197,7 @@ Shembull: zgjidhja e enigmës Easy (Wikipedia).
 ### Analiza
 
 1. **Niveli i vështirësisë korrelon me numrin e të dhënave:** më pak të dhëna do të thotë më shumë qeli bosh `k`, një pemë më e thellë dhe më shumë nyje. Nga Easy në Hard, numri i nyjeve rritet afërsisht **1,000 herë**.
-2. **Backtracking-u është vendimtar.** Për enigmën Hard (Inkala), pema e plotë ka ~2 × 10^57 nyje, ndërsa BFS me prerje gjeneron vetëm ~2 × 10^6. Pa prerje, BFS do të ishte i pamundur.
-3. **BFS kundrejt DFS:** për Sudoku, DFS është zakonisht më i mirë, sepse zgjidhja është në nivelin më të thellë dhe DFS shkon drejt e atje. BFS duhet të përfundojë së pari pothuajse të gjitha nivelet e mëparshme. Memoria e BFS (deri në ~360,000 gjendje në frontier) është shumë më e madhe se ajo e DFS, që është O(d) = O(81). Kjo konfirmon analizën teorike: **BFS përshtatet kur zgjidhja është e cekët, DFS kur zgjidhja është thellë dhe pema e fundme.**
-4. Programi ka kufi memorieje (`--max-frontier`, default 6 milion gjendje), që BFS të mos e konsumojë gjithë RAM-in për enigma ekstreme.
+2. **Vështirësia "njerëzore" ≠ vështirësia për kërkimin e painformuar.** Enigma Hard me 23 të dhëna nuk zgjidhet me teknikat logjike, por BFS e zgjidh me më pak nyje (76,703) se Medium me 24 të dhëna (127,437). Arsyeja: BFS/DFS nuk "arsyetojnë" si njeriu. Kostoja e tyre varet nga sa herët pritet pema me rendin fiks të qelive, rresht pas rreshti, jo nga teknikat që i duhen njeriut. Për enigmat ekstreme (Inkala, 17 të dhëna) të dyja matjet përputhen: ato janë njëkohësisht më të vështirat për njeriun dhe për BFS.
+3. **Backtracking-u është vendimtar.** Për enigmën Hard (Inkala), pema e plotë ka ~2 × 10^57 nyje, ndërsa BFS me prerje gjeneron vetëm ~2 × 10^6. Pa prerje, BFS do të ishte i pamundur.
+4. **BFS kundrejt DFS:** për Sudoku, DFS është zakonisht më i mirë, sepse zgjidhja është në nivelin më të thellë dhe DFS shkon drejt e atje. BFS duhet të përfundojë së pari pothuajse të gjitha nivelet e mëparshme. Memoria e BFS (deri në ~360,000 gjendje në frontier) është shumë më e madhe se ajo e DFS, që është O(d) = O(81). Kjo konfirmon analizën teorike: **BFS përshtatet kur zgjidhja është e cekët, DFS kur zgjidhja është thellë dhe pema e fundme.**
+5. Programi ka kufi memorieje (`--max-frontier`, default 6 milion gjendje), që BFS të mos e konsumojë gjithë RAM-in për enigma ekstreme.

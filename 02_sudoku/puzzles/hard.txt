@@ -1,4 +1,7 @@
-# Niveli HARD  (17-21 numra të dhënë)
+# Niveli HARD
+# Kriteri: NUK zgjidhet me "cross-hatching" + "counting"; kërkon kërkim (provë-gabim).
+# Enigmë me 23 numra të dhënë (teknikat bazë plotësojnë vetëm 2 qeli)
+..53.....8......2..7..1.5..4....53...1..7...6..32...8..6.5....9..4....3......97..
 # Burimi: Arto Inkala (2012), "World's hardest Sudoku" - 21 numra të dhënë
 800000000003600000070090200050007000000045700000100030001000068008500010090000400
 # Enigmë minimale me 17 numra të dhënë (minimumi i mundshëm për zgjidhje unike)

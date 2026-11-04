@@ -232,6 +232,81 @@ def dfs_solve(puzzle: bytes) -> tuple[bytes | None, SearchStats]:
 
 
 # ---------------------------------------------------------------------------
+# Analiza e vështirësisë (kriteri i niveleve)
+# ---------------------------------------------------------------------------
+# sudoku-space.com (linku në tekstin e detyrës) përshkruan dy teknika bazë:
+#   * counting       - një qeli ka vetëm një numër të mundshëm      ("naked single")
+#   * cross-hatching - një numër ka vetëm një vend të mundshëm në një
+#                      rresht/kolonë/rajon                          ("hidden single")
+# Kriteri i niveleve:
+#   EASY   - zgjidhet plotësisht me këto dy teknika, >= 30 numra të dhënë
+#   MEDIUM - zgjidhet plotësisht me këto dy teknika, 22-29 numra të dhënë
+#   HARD   - NUK zgjidhet me këto dy teknika (kërkon kërkim / provë-gabim)
+
+def logic_solve(puzzle: bytes) -> tuple[int, int, int]:
+    """Zbaton vetëm 'counting' dhe 'cross-hatching'.
+    Kthen (qelitë që mbeten bosh, hapa counting, hapa cross-hatching)."""
+    g = bytearray(puzzle)
+    counting = hatching = 0
+    progress = True
+    while progress:
+        progress = False
+        for c in range(81):
+            if g[c] == 0:
+                cand = set(DIGITS) - {g[p] for p in PEERS[c]}
+                if len(cand) == 1:
+                    g[c] = cand.pop()
+                    counting += 1
+                    progress = True
+        for unit in UNITS:
+            present = {g[c] for c in unit}
+            for v in DIGITS:
+                if v in present:
+                    continue
+                spots = [c for c in unit if g[c] == 0 and v not in {g[p] for p in PEERS[c]}]
+                if len(spots) == 1:
+                    g[spots[0]] = v
+                    present.add(v)
+                    hatching += 1
+                    progress = True
+    return g.count(0), counting, hatching
+
+
+def count_solutions(puzzle: bytes, limit: int = 2) -> int:
+    """Numëron zgjidhjet (ndalon te 'limit'); përdoret për të verifikuar unicitetin."""
+    g = bytearray(puzzle)
+    found = 0
+
+    def rec():
+        nonlocal found
+        best = None
+        for c in range(81):
+            if g[c] == 0:
+                cand = [v for v in DIGITS if v not in {g[p] for p in PEERS[c]}]
+                if best is None or len(cand) < len(best[1]):
+                    best = (c, cand)
+        if best is None:
+            found += 1
+            return
+        for v in best[1]:
+            g[best[0]] = v
+            rec()
+            g[best[0]] = 0
+            if found >= limit:
+                return
+
+    rec()
+    return found
+
+
+def classify(puzzle: bytes) -> str:
+    left, _, _ = logic_solve(puzzle)
+    if left:
+        return "hard"
+    return "easy" if 81 - puzzle.count(0) >= 30 else "medium"
+
+
+# ---------------------------------------------------------------------------
 # Landscape
 # ---------------------------------------------------------------------------
 
@@ -287,6 +362,8 @@ def main():
                     help="kufiri i memories për queue-n e BFS (default 6,000,000 nyje)")
     ap.add_argument("--compare", action="store_true", help="krahaso BFS me DFS-backtracking")
     ap.add_argument("--landscape", action="store_true", help="llogarit landscape-in")
+    ap.add_argument("--analyze", action="store_true",
+                    help="verifiko unicitetin dhe nivelin (counting + cross-hatching)")
     args = ap.parse_args()
 
     if args.puzzle:
@@ -294,6 +371,19 @@ def main():
     else:
         levels = LEVELS if args.level == "all" else (args.level,)
         items = [(lvl, c, p) for lvl in levels for c, p in load_level(lvl)]
+
+    if args.analyze:
+        print(f"{'Niveli':<8}{'të dh.':>7}{'zgjidhje':>10}{'counting':>10}{'cross-h.':>10}"
+              f"{'mbeten':>8}   {'klasifikimi':<12} burimi")
+        print("-" * 100)
+        for lvl, comment, pz in items:
+            left, cnt, hatch = logic_solve(pz)
+            nsol = count_solutions(pz)
+            cls = classify(pz)
+            flag = "✓" if cls == lvl or lvl == "custom" else "✗"
+            print(f"{lvl:<8}{81 - pz.count(0):>7}{('1 (unike)' if nsol == 1 else '>1'):>10}"
+                  f"{cnt:>10}{hatch:>10}{left:>8}   {cls:<10}{flag}  {comment[:40]}")
+        return
 
     if args.landscape:
         for lvl, comment, pz in items:

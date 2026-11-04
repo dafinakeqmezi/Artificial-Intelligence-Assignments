@@ -1,5 +1,10 @@
-# Niveli MEDIUM  (23-28 numra të dhënë)
+# Niveli MEDIUM
+# Kriteri: zgjidhet ende vetëm me "cross-hatching" + "counting", por me më pak numra
+# të dhënë (22-29, diapazoni "normal" sipas sudoku-space.com) -> më shumë hapa logjikë
+# dhe pemë kërkimi më e madhe.
 # Burimi: Project Euler, Problem 96 (Grid 03)
 000000907000420180000705026100904000050000040000507009920108000034059000507000000
-# Enigmë me 23 numra të dhënë
-..53.....8......2..7..1.5..4....53...1..7...6..32...8..6.5....9..4....3......97..
+# Derivuar nga Project Euler 96 Grid 02 duke hequr 5 numra të dhënë (unike, e zgjidhshme me dy teknikat bazë)
+200080300060000080030500009000005008000000000402706000301007040720040060004010003
+# Derivuar nga shembulli i Wikipedia duke hequr 6 numra të dhënë (unike, e zgjidhshme me dy teknikat bazë)
+030000000000105000098000060000060003400803001700020000060000280000419005000080079

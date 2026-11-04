@@ -29,7 +29,19 @@
    R2: Π (m_r)!  (çdo rresht = permutacion)      1.376e25
    Nyjet e pemës së plotë Σ_{i=0..k} 9^i         4.227e50
 
-[MEDIUM] Enigmë me 23 numra të dhënë
+[MEDIUM] Derivuar nga Project Euler 96 Grid 02 duke hequr 5 numra të dhënë (unike, e zgjidhshme me dy teknikat bazë)
+   Qeliza bosh k (variablat)                     56
+   R1: 9^k  (çdo qeli bosh 1..9)                 2.739e53
+   R2: Π (m_r)!  (çdo rresht = permutacion)      5.945e27
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         3.081e53
+
+[MEDIUM] Derivuar nga shembulli i Wikipedia duke hequr 6 numra të dhënë (unike, e zgjidhshme me dy teknikat bazë)
+   Qeliza bosh k (variablat)                     57
+   R1: 9^k  (çdo qeli bosh 1..9)                 2.465e54
+   R2: Π (m_r)!  (çdo rresht = permutacion)      2.774e28
+   Nyjet e pemës së plotë Σ_{i=0..k} 9^i         2.773e54
+
+[HARD] Enigmë me 23 numra të dhënë (teknikat bazë plotësojnë vetëm 2 qeli)
    Qeliza bosh k (variablat)                     58
    R1: 9^k  (çdo qeli bosh 1..9)                 2.219e55
    R2: Π (m_r)!  (çdo rresht = permutacion)      1.248e29
