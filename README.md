@@ -36,6 +36,15 @@ python 03_latin_square/latin_square.py 5                  # IDDFS + Backtracking
 python 04_search_trees/run_all.py                         # të tri pemët e kërkimit
 ```
 
+### Demonstrimi interaktiv (Streamlit)
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Aplikacioni ka një faqe për secilën detyrë dhe thërret drejtpërdrejt kodin e tyre: zgjidhja e instancave me parametra të zgjedhur, verifikimi i `f(s)`, tabelat e landscape-it dhe shpërndarjet ekzakte, krahasimet BFS/DFS/IDDFS, si dhe vizatimi i pemëve të kërkimit me rendin e vizitave hap pas hapi.
+
 Çdo program ka `--help` me të gjitha opsionet (`--landscape`, `--compare`, `--benchmark`, …). Daljet e ekzekutimeve janë ruajtur në skedarët `rezultatet_*.txt` dhe në `04_search_trees/output/`.
 
 ## Përmbledhje e rezultateve
