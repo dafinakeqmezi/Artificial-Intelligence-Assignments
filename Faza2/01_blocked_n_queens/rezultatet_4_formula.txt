@@ -1,0 +1,54 @@
+==============================================================================================================
+EKSPERIMENTI 4: Zgjidhja e një instance pa konfigurim fillestar: fillimi = zgjidhja eksplicite e
+               N-Queens (pa fusha të bllokuara), 10% e fushave të bllokuara rastësisht
+==============================================================================================================
+| N  | seed | |B| | mbret. të bllokuara | Heuristika           | h(s0) | statusi | kosto | nyje  | koha (s) |
+|----|------|-----|---------------------|----------------------|-------|---------|-------|-------|----------|
+|  8 |    1 |   6 |                   0 | h4 vertex-cover      |     0 | found   |     0 |     0 |    0.000 |
+|  8 |    1 |   6 |                   0 | h5 matching          |     0 | found   |     0 |     0 |    0.000 |
+|  8 |    1 |   6 |                   0 | h4 vertex-cover, W=2 |     0 | found   |     0 |     0 |    0.000 |
+|  8 |    1 |   6 |                   0 | h1 çiftet            |     0 | found   |     0 |     0 |    0.000 |
+|  8 |    2 |   6 |                   1 | h4 vertex-cover      |     1 | found   |     4 |    61 |    0.027 |
+|  8 |    2 |   6 |                   1 | h5 matching          |     1 | found   |     4 |   164 |    0.069 |
+|  8 |    2 |   6 |                   1 | h4 vertex-cover, W=2 |     1 | found   |     4 |    15 |    0.007 |
+|  8 |    2 |   6 |                   1 | h1 çiftet            |     1 | found   |     4 |    16 |    0.005 |
+|  8 |    3 |   6 |                   2 | h4 vertex-cover      |     2 | found   |     6 | 1,739 |    0.791 |
+|  8 |    3 |   6 |                   2 | h5 matching          |     2 | found   |     6 | 2,947 |    1.108 |
+|  8 |    3 |   6 |                   2 | h4 vertex-cover, W=2 |     2 | found   |     6 |   469 |    0.218 |
+|  8 |    3 |   6 |                   2 | h1 çiftet            |     2 | found   |     6 |   271 |    0.168 |
+| 12 |    1 |  14 |                   0 | h4 vertex-cover      |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    1 |  14 |                   0 | h5 matching          |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    1 |  14 |                   0 | h4 vertex-cover, W=2 |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    1 |  14 |                   0 | h1 çiftet            |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    2 |  14 |                   2 | h4 vertex-cover      |     2 | found   |     6 | 4,278 |    7.983 |
+| 12 |    2 |  14 |                   2 | h5 matching          |     2 | found   |     6 | 7,623 |   10.459 |
+| 12 |    2 |  14 |                   2 | h4 vertex-cover, W=2 |     2 | found   |     6 |   410 |    0.755 |
+| 12 |    2 |  14 |                   2 | h1 çiftet            |     2 | found   |     6 |   261 |    0.306 |
+| 12 |    3 |  14 |                   0 | h4 vertex-cover      |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    3 |  14 |                   0 | h5 matching          |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    3 |  14 |                   0 | h4 vertex-cover, W=2 |     0 | found   |     0 |     0 |    0.000 |
+| 12 |    3 |  14 |                   0 | h1 çiftet            |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    1 |  25 |                   0 | h4 vertex-cover      |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    1 |  25 |                   0 | h5 matching          |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    1 |  25 |                   0 | h4 vertex-cover, W=2 |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    1 |  25 |                   0 | h1 çiftet            |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    2 |  25 |                   2 | h4 vertex-cover      |     2 | limit   | -     | 5,480 |   20.001 |
+| 16 |    2 |  25 |                   2 | h5 matching          |     2 | limit   | -     | 5,374 |   20.001 |
+| 16 |    2 |  25 |                   2 | h4 vertex-cover, W=2 |     2 | found   |     6 |   445 |    2.073 |
+| 16 |    2 |  25 |                   2 | h1 çiftet            |     2 | found   |     6 |   384 |    1.288 |
+| 16 |    3 |  25 |                   0 | h4 vertex-cover      |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    3 |  25 |                   0 | h5 matching          |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    3 |  25 |                   0 | h4 vertex-cover, W=2 |     0 | found   |     0 |     0 |    0.000 |
+| 16 |    3 |  25 |                   0 | h1 çiftet            |     0 | found   |     0 |     0 |    0.000 |
+| 20 |    1 |  40 |                   1 | h4 vertex-cover      |     1 | limit   | -     | 3,257 |   20.005 |
+| 20 |    1 |  40 |                   1 | h5 matching          |     1 | limit   | -     | 3,522 |   20.002 |
+| 20 |    1 |  40 |                   1 | h4 vertex-cover, W=2 |     1 | found   |     5 |   753 |    4.627 |
+| 20 |    1 |  40 |                   1 | h1 çiftet            |     1 | found   |     5 |   508 |    2.803 |
+| 20 |    2 |  40 |                   4 | h4 vertex-cover      |     4 | limit   | -     | 2,103 |   20.001 |
+| 20 |    2 |  40 |                   4 | h5 matching          |     4 | limit   | -     | 2,811 |   20.000 |
+| 20 |    2 |  40 |                   4 | h4 vertex-cover, W=2 |     4 | found   |     8 |   681 |    5.353 |
+| 20 |    2 |  40 |                   4 | h1 çiftet            |     4 | limit   | -     | 3,540 |   20.004 |
+| 20 |    3 |  40 |                   1 | h4 vertex-cover      |     1 | limit   | -     | 3,575 |   20.246 |
+| 20 |    3 |  40 |                   1 | h5 matching          |     1 | limit   | -     | 3,785 |   20.505 |
+| 20 |    3 |  40 |                   1 | h4 vertex-cover, W=2 |     1 | found   |     5 |   759 |    4.225 |
+| 20 |    3 |  40 |                   1 | h1 çiftet            |     1 | found   |     5 |   505 |    2.580 |

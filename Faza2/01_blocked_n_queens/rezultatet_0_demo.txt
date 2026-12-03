@@ -1,0 +1,41 @@
+==============================================================================================================
+DEMO: shembulli zyrtar nga faqja e ASP Competition (N = 4, block(1,1), block(2,2), block(4,3))
+==============================================================================================================
+num(1). num(2). num(3). num(4).
+block(1,1). block(2,2). block(4,3).
+
+Tabela (# = e bllokuar):
+# . . .
+. # . .
+. . . .
+. . # .
+
+-- F2: A* konstruktiv (kosto = fusha të bllokuara të përdorura) --
+statusi = found, kosto = 0, nyje të zgjeruara = 5, gjeneruar = 7
+zgjidhja: queen(1,3). queen(2,1). queen(3,4). queen(4,2).
+# . Q .
+Q # . .
+. . . Q
+. Q # .
+
+-- F1: A* me gjendje të plota nga fillimi 'kolonë' (të gjitha në kolonën 1) --
+s0 = [1, 1, 1, 1], f(s0) = 7 (6 çifte sulmuese + 1 mbretëreshë e bllokuar)
+h0 = 0 (UCS)         h(s0) = 0  kosto = 3  nyje =  78  gjeneruar =  726  ri-hapur = 0
+h1 çiftet            h(s0) = 7  kosto = 5  nyje =  12  gjeneruar =  109  ri-hapur = 0
+h2 mbretëreshat      h(s0) = 4  kosto = 3  nyje =   5  gjeneruar =   48  ri-hapur = 0
+h3 max-vijë          h(s0) = 3  kosto = 3  nyje =  15  gjeneruar =  136  ri-hapur = 0
+h4 vertex-cover      h(s0) = 3  kosto = 3  nyje =   7  gjeneruar =   64  ri-hapur = 0
+h5 matching          h(s0) = 2  kosto = 3  nyje =   9  gjeneruar =   82  ri-hapur = 0
+
+Shtegu optimal me h4 (vertex cover):
+  hapi 0 (fillimi): f = 7  q = [1, 1, 1, 1]
+  hapi 1: rreshti 1: kolona 1 -> 3   (f = 4)
+  hapi 2: rreshti 3: kolona 1 -> 4   (f = 1)
+  hapi 3: rreshti 4: kolona 1 -> 2   (f = 0)
+zgjidhja: queen(1,3). queen(2,1). queen(3,4). queen(4,2).
+# . Q .
+Q # . .
+. . . Q
+. Q # .
+
+Të gjitha zgjidhjet e instancës (numërim i plotë): queen(1,3). queen(2,1). queen(3,4). queen(4,2).

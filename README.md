@@ -61,3 +61,7 @@ Aplikacioni ka një faqe për secilën detyrë dhe thërret drejtpërdrejt kodin
 - **Zgjedhja e reprezentimit** dhe **thyerja e simetrive** e zvogëlojnë hapësirën e kërkimit me shumë rende madhësie, p.sh. 10^481 → 10^172 te Social Golfers.
 - **Backtracking-u** (prerja e degëve që shkelin constraints) i bën të zgjidhshme problemet me hapësira astronomike.
 - Te problemet ku **të gjitha zgjidhjet janë në thellësinë maksimale** (Sudoku, Latin Square, Social Golfers, RWS), **DFS me backtracking** është zgjedhja më e mirë. BFS dhe IDDFS janë më të përshtatshëm kur zgjidhja është **e cekët** dhe kërkohet shtegu më i shkurtër (8-Puzzle, Missionaries & Cannibals).
+
+## Faza 2
+
+Detyra e dytë semestrale (A\* për Blocked N-Queens, formula SAT për uljen e mysafirëve, Killer Sudoku si CSP dhe Torso Decompositions me metaheuristika) gjendet në dosjen [`Faza2/`](Faza2/), me README-në, kodin dhe rezultatet e veta.

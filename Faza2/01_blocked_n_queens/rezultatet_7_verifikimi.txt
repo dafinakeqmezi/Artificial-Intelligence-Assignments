@@ -1,0 +1,36 @@
+==============================================================================================================
+VERIFIKIM SHTERUES (të gjitha N^N gjendjet e F1; h* = distanca ekzakte me BFS mbrapsht nga goal-et)
+==============================================================================================================
+| instanca        | N | |B| | gjendje | h* mes. | Heuristika      | h mes. | h > h* (gjendje) | mbivlerësim max | shkelje konsistence |
+|-----------------|---|-----|---------|---------|-----------------|--------|------------------|-----------------|---------------------|
+| zyrtare 4x4     | 4 |   3 | 256     | 3.00    | h1 çiftet       | 4.00   | 166 (64.8%)      |               4 | 496                 |
+| zyrtare 4x4     | 4 |   3 | 256     | 3.00    | h2 mbretëreshat | 3.69   | 153 (59.8%)      |               3 | 80                  |
+| zyrtare 4x4     | 4 |   3 | 256     | 3.00    | h3 max-vijë     | 1.50   | 0 (0.0%)         |               0 | 0                   |
+| zyrtare 4x4     | 4 |   3 | 256     | 3.00    | h4 vertex-cover | 1.99   | 0 (0.0%)         |               0 | 0                   |
+| zyrtare 4x4     | 4 |   3 | 256     | 3.00    | h5 matching     | 1.84   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b4_k0_s1 | 5 |   4 | 3,125   | 3.01    | h1 çiftet       | 5.20   | 2,697 (86.3%)    |               8 | 11,076              |
+| gen_n5_b4_k0_s1 | 5 |   4 | 3,125   | 3.01    | h2 mbretëreshat | 4.59   | 2,839 (90.8%)    |               3 | 1,758               |
+| gen_n5_b4_k0_s1 | 5 |   4 | 3,125   | 3.01    | h3 max-vijë     | 1.64   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b4_k0_s1 | 5 |   4 | 3,125   | 3.01    | h4 vertex-cover | 2.46   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b4_k0_s1 | 5 |   4 | 3,125   | 3.01    | h5 matching     | 2.24   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b6_k0_s2 | 5 |   6 | 3,125   | 3.52    | h1 çiftet       | 5.60   | 2,551 (81.6%)    |               9 | 10,758              |
+| gen_n5_b6_k0_s2 | 5 |   6 | 3,125   | 3.52    | h2 mbretëreshat | 4.63   | 2,399 (76.8%)    |               3 | 1,384               |
+| gen_n5_b6_k0_s2 | 5 |   6 | 3,125   | 3.52    | h3 max-vijë     | 1.80   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b6_k0_s2 | 5 |   6 | 3,125   | 3.52    | h4 vertex-cover | 2.60   | 0 (0.0%)         |               0 | 0                   |
+| gen_n5_b6_k0_s2 | 5 |   6 | 3,125   | 3.52    | h5 matching     | 2.45   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b6_k0_s3 | 6 |   6 | 46,656  | 5.00    | h1 çiftet       | 6.56   | 31,503 (67.5%)   |              12 | 263,160             |
+| gen_n6_b6_k0_s3 | 6 |   6 | 46,656  | 5.00    | h2 mbretëreshat | 5.49   | 23,230 (49.8%)   |               4 | 31,858              |
+| gen_n6_b6_k0_s3 | 6 |   6 | 46,656  | 5.00    | h3 max-vijë     | 1.84   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b6_k0_s3 | 6 |   6 | 46,656  | 5.00    | h4 vertex-cover | 3.03   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b6_k0_s3 | 6 |   6 | 46,656  | 5.00    | h5 matching     | 2.72   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b9_k0_s4 | 6 |   9 | 46,656  | 5.00    | h1 çiftet       | 7.06   | 35,800 (76.7%)   |              12 | 236,410             |
+| gen_n6_b9_k0_s4 | 6 |   9 | 46,656  | 5.00    | h2 mbretëreshat | 5.55   | 23,929 (51.3%)   |               4 | 25,169              |
+| gen_n6_b9_k0_s4 | 6 |   9 | 46,656  | 5.00    | h3 max-vijë     | 2.03   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b9_k0_s4 | 6 |   9 | 46,656  | 5.00    | h4 vertex-cover | 3.18   | 0 (0.0%)         |               0 | 0                   |
+| gen_n6_b9_k0_s4 | 6 |   9 | 46,656  | 5.00    | h5 matching     | 2.97   | 0 (0.0%)         |               0 | 0                   |
+
+A* me h3, h4, h5 ktheu saktësisht h*(s0) në 75 fillime të rastësishme (15 për instancë).
+h > h*  = shkelje e admissibility;  shkelje konsistence = çifte (s, s') me h(s) > 1 + h(s').
+
+F2 (konstruktiv): kostoja minimale kundrejt numërimit të plotë të të gjitha vendosjeve pa sulme
+  60 instanca (N = 5..8, p = 0.3/0.5/0.7): kostoja e A* = minimumi ekzakt për h = 0, 'dead', 'matching'.

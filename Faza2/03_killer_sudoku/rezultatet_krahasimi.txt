@@ -1,0 +1,133 @@
+======================================================================================================================
+Enigma wikipedia.txt: 29 kafaze (madhësia: numri = {2: 12, 3: 11, 4: 6}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 85 constraints globale (27 AllDifferent + 29 shuma + 29 AllDifferent kafazesh); në formë binare: 814 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 52
+BT (pa inferencë)      nyje =   363,429  backtracks =   363,348  thellësia max = 80  GAC kafazesh =       0  vlera të hequra =       0  koha =    0.248s
+BT + FC                nyje =     9,072  backtracks =     8,991  thellësia max = 80  GAC kafazesh =       0  vlera të hequra =  75,726  koha =    0.053s
+BT + FC + MRV          nyje =     4,904  backtracks =     4,823  thellësia max = 80  GAC kafazesh =       0  vlera të hequra =  55,340  koha =    0.043s
+MAC                    nyje =        46  backtracks =        41  thellësia max =  4  GAC kafazesh =     535  vlera të hequra =   2,764  koha =    0.014s
+MAC + MRV              nyje =        25  backtracks =        20  thellësia max =  4  GAC kafazesh =     322  vlera të hequra =   1,416  koha =    0.010s
+MAC+ + MRV             nyje =         6  backtracks =         4  thellësia max =  1  GAC kafazesh =     259  vlera të hequra =   1,110  koha =    0.007s
+MAC45 + MRV            nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =     167  vlera të hequra =     648  koha =    0.005s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 81/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.013s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma easy_1.txt: 34 kafaze (madhësia: numri = {1: 6, 2: 14, 3: 9, 4: 5}), 8 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 95 constraints globale (27 AllDifferent + 34 shuma + 34 AllDifferent kafazesh); në formë binare: 813 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 75
+BT (pa inferencë)      nyje =    68,052  backtracks =    67,979  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =       0  koha =    0.052s
+BT + FC                nyje =     3,433  backtracks =     3,360  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =  21,485  koha =    0.021s
+BT + FC + MRV          nyje =       660  backtracks =       587  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =   4,338  koha =    0.009s
+MAC                    nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      76  vlera të hequra =     584  koha =    0.002s
+MAC + MRV              nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      76  vlera të hequra =     584  koha =    0.002s
+MAC+ + MRV             nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      76  vlera të hequra =     584  koha =    0.003s
+MAC45 + MRV            nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =     148  vlera të hequra =     584  koha =    0.003s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 81/81, MAC+ = 81/81, MAC45 = 81/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.002s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma easy_2.txt: 43 kafaze (madhësia: numri = {1: 16, 2: 18, 3: 7, 4: 2}), 8 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 113 constraints globale (27 AllDifferent + 43 shuma + 43 AllDifferent kafazesh); në formë binare: 811 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 115
+BT (pa inferencë)      nyje =    13,119  backtracks =    13,046  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =       0  koha =    0.010s
+BT + FC                nyje =       718  backtracks =       645  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =   4,645  koha =    0.004s
+BT + FC + MRV          nyje =       468  backtracks =       395  thellësia max = 72  GAC kafazesh =       0  vlera të hequra =   3,494  koha =    0.004s
+MAC                    nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      79  vlera të hequra =     584  koha =    0.001s
+MAC + MRV              nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      79  vlera të hequra =     584  koha =    0.001s
+MAC+ + MRV             nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =      79  vlera të hequra =     584  koha =    0.001s
+MAC45 + MRV            nyje =         0  backtracks =         0  thellësia max =  0  GAC kafazesh =     195  vlera të hequra =     584  koha =    0.002s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 81/81, MAC+ = 81/81, MAC45 = 81/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.002s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma medium_1.txt: 28 kafaze (madhësia: numri = {2: 11, 3: 10, 4: 6, 5: 1}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 83 constraints globale (27 AllDifferent + 28 shuma + 28 AllDifferent kafazesh); në formë binare: 820 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 43
+BT (pa inferencë)      nyje = 78,542,848  backtracks = 78,542,815  thellësia max = 57  GAC kafazesh =       0  vlera të hequra =       0  koha =   60.000s  [LIMIT]
+BT + FC                nyje = 6,458,686  backtracks = 6,458,605  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 51,342,780  koha =   42.270s
+BT + FC + MRV          nyje = 3,429,059  backtracks = 3,428,978  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 34,714,327  koha =   42.692s
+MAC                    nyje =    33,598  backtracks =    33,581  thellësia max = 18  GAC kafazesh = 175,002  vlera të hequra = 866,059  koha =    7.252s
+MAC + MRV              nyje =     8,075  backtracks =     8,057  thellësia max = 19  GAC kafazesh =  64,616  vlera të hequra = 248,995  koha =    2.403s
+MAC+ + MRV             nyje =     1,715  backtracks =     1,705  thellësia max = 12  GAC kafazesh =  28,250  vlera të hequra =  78,212  koha =    1.219s
+MAC45 + MRV            nyje =        24  backtracks =        21  thellësia max =  3  GAC kafazesh =   2,344  vlera të hequra =   2,867  koha =    0.150s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 2/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.160s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma medium_2.txt: 27 kafaze (madhësia: numri = {2: 11, 3: 9, 4: 5, 6: 2}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 81 constraints globale (27 AllDifferent + 27 shuma + 27 AllDifferent kafazesh); në formë binare: 823 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 39
+BT (pa inferencë)      nyje =   663,282  backtracks =   663,201  thellësia max = 80  GAC kafazesh =       0  vlera të hequra =       0  koha =    0.548s
+BT + FC                nyje =    21,203  backtracks =    21,122  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 188,696  koha =    0.161s
+BT + FC + MRV          nyje =    11,265  backtracks =    11,184  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 117,877  koha =    0.133s
+MAC                    nyje =       195  backtracks =       180  thellësia max = 14  GAC kafazesh =   1,082  vlera të hequra =   4,755  koha =    0.103s
+MAC + MRV              nyje =       297  backtracks =       285  thellësia max = 11  GAC kafazesh =   2,587  vlera të hequra =  11,367  koha =    0.193s
+MAC+ + MRV             nyje =        88  backtracks =        80  thellësia max =  8  GAC kafazesh =   1,679  vlera të hequra =   5,779  koha =    0.129s
+MAC45 + MRV            nyje =         4  backtracks =         3  thellësia max =  1  GAC kafazesh =     840  vlera të hequra =   1,077  koha =    0.054s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 1/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.105s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma hard_1.txt: 25 kafaze (madhësia: numri = {2: 8, 3: 8, 4: 5, 5: 3, 6: 1}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 77 constraints globale (27 AllDifferent + 25 shuma + 25 AllDifferent kafazesh); në formë binare: 823 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 43
+BT (pa inferencë)      nyje = 82,551,808  backtracks = 82,551,766  thellësia max = 61  GAC kafazesh =       0  vlera të hequra =       0  koha =   60.001s  [LIMIT]
+BT + FC                nyje = 5,887,744  backtracks = 5,887,705  thellësia max = 56  GAC kafazesh =       0  vlera të hequra = 43,861,070  koha =   60.000s  [LIMIT]
+BT + FC + MRV          nyje = 4,872,192  backtracks = 4,872,155  thellësia max = 53  GAC kafazesh =       0  vlera të hequra = 49,680,506  koha =   60.002s  [LIMIT]
+MAC                    nyje =   127,688  backtracks =   127,668  thellësia max = 21  GAC kafazesh = 632,429  vlera të hequra = 3,107,618  koha =   35.205s
+MAC + MRV              nyje =     6,795  backtracks =     6,776  thellësia max = 19  GAC kafazesh =  53,417  vlera të hequra = 218,766  koha =    2.979s
+MAC+ + MRV             nyje =       534  backtracks =       522  thellësia max = 12  GAC kafazesh =  10,637  vlera të hequra =  30,480  koha =    0.650s
+MAC45 + MRV            nyje =        10  backtracks =         6  thellësia max =  4  GAC kafazesh =     813  vlera të hequra =   1,145  koha =    0.100s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 3/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.153s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma hard_2.txt: 25 kafaze (madhësia: numri = {2: 7, 3: 9, 4: 5, 5: 4}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 77 constraints globale (27 AllDifferent + 25 shuma + 25 AllDifferent kafazesh); në formë binare: 820 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 44
+BT (pa inferencë)      nyje = 75,171,840  backtracks = 75,171,800  thellësia max = 50  GAC kafazesh =       0  vlera të hequra =       0  koha =   60.001s  [LIMIT]
+BT + FC                nyje = 7,693,056  backtracks = 7,693,024  thellësia max = 49  GAC kafazesh =       0  vlera të hequra = 58,061,575  koha =   60.001s  [LIMIT]
+BT + FC + MRV          nyje = 5,885,696  backtracks = 5,885,656  thellësia max = 63  GAC kafazesh =       0  vlera të hequra = 57,115,612  koha =   60.001s  [LIMIT]
+MAC                    nyje =   171,264  backtracks =   171,254  thellësia max = 18  GAC kafazesh = 1,079,600  vlera të hequra = 5,729,371  koha =   60.046s  [LIMIT]
+MAC + MRV              nyje =       291  backtracks =       273  thellësia max = 17  GAC kafazesh =   2,200  vlera të hequra =   9,962  koha =    0.109s
+MAC+ + MRV             nyje =        24  backtracks =        16  thellësia max =  7  GAC kafazesh =     602  vlera të hequra =   1,803  koha =    0.039s
+MAC45 + MRV            nyje =         2  backtracks =         1  thellësia max =  0  GAC kafazesh =     419  vlera të hequra =     718  koha =    0.031s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 43/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.032s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma expert_1.txt: 24 kafaze (madhësia: numri = {2: 7, 3: 7, 4: 5, 5: 4, 6: 1}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 75 constraints globale (27 AllDifferent + 24 shuma + 24 AllDifferent kafazesh); në formë binare: 825 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 34
+BT (pa inferencë)      nyje = 17,621,235  backtracks = 17,621,154  thellësia max = 80  GAC kafazesh =       0  vlera të hequra =       0  koha =   13.247s
+BT + FC                nyje =   324,813  backtracks =   324,732  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 3,085,392  koha =    2.331s
+BT + FC + MRV          nyje =   456,899  backtracks =   456,818  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 4,722,196  koha =    4.932s
+MAC                    nyje =     3,565  backtracks =     3,549  thellësia max = 17  GAC kafazesh =  14,954  vlera të hequra =  78,294  koha =    1.492s
+MAC + MRV              nyje =     4,197  backtracks =     4,181  thellësia max = 17  GAC kafazesh =  22,953  vlera të hequra = 110,593  koha =    1.774s
+MAC+ + MRV             nyje =     1,279  backtracks =     1,263  thellësia max = 15  GAC kafazesh =  12,915  vlera të hequra =  47,557  koha =    0.981s
+MAC45 + MRV            nyje =        22  backtracks =        19  thellësia max =  4  GAC kafazesh =   1,270  vlera të hequra =   2,369  koha =    0.129s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 4/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.127s, përputhet me zgjidhësin tonë: True
+======================================================================================================================
+Enigma expert_2.txt: 23 kafaze (madhësia: numri = {2: 3, 3: 9, 4: 7, 5: 4}), 0 numra të dhënë
+CSP: 81 variabla, domain {1..9}, 73 constraints globale (27 AllDifferent + 23 shuma + 23 AllDifferent kafazesh); në formë binare: 831 constraints ≠; constraints të nënkuptuara (rregulli i 45-shit): 31
+BT (pa inferencë)      nyje = 83,644,416  backtracks = 83,644,396  thellësia max = 44  GAC kafazesh =       0  vlera të hequra =       0  koha =   60.000s  [LIMIT]
+BT + FC                nyje = 3,213,813  backtracks = 3,213,732  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 33,821,255  koha =   21.456s
+BT + FC + MRV          nyje =   377,589  backtracks =   377,508  thellësia max = 80  GAC kafazesh =       0  vlera të hequra = 3,986,301  koha =    3.973s
+MAC                    nyje =    18,064  backtracks =    18,048  thellësia max = 18  GAC kafazesh =  89,440  vlera të hequra = 446,352  koha =    7.017s
+MAC + MRV              nyje =     1,073  backtracks =     1,059  thellësia max = 16  GAC kafazesh =   9,767  vlera të hequra =  40,673  koha =    0.436s
+MAC+ + MRV             nyje =       372  backtracks =       361  thellësia max = 13  GAC kafazesh =   6,216  vlera të hequra =  19,707  koha =    0.326s
+MAC45 + MRV            nyje =         3  backtracks =         1  thellësia max =  1  GAC kafazesh =     341  vlera të hequra =     728  koha =    0.022s
+Zgjidhje unike: True;  qeli të përcaktuara vetëm nga propagimi në rrënjë: MAC = 0/81, MAC+ = 0/81, MAC45 = 2/81
+OR-Tools CP-SAT: 1 zgjidhje (kërkuar deri në 2), koha = 0.283s, përputhet me zgjidhësin tonë: True
+
+======================================================================================================================
+PËRMBLEDHJE: nyjet e kërkimit sipas konfigurimit (LIMIT = u ndal nga limiti i nyjeve/kohës)
+======================================================================================================================
+enigma           BT (pa inferencë)           BT + FC     BT + FC + MRV               MAC         MAC + MRV        MAC+ + MRV       MAC45 + MRV
+wikipedia.txt              363,429             9,072             4,904                46                25                 6                 0
+easy_1.txt                  68,052             3,433               660                 0                 0                 0                 0
+easy_2.txt                  13,119               718               468                 0                 0                 0                 0
+medium_1.txt           >78,542,848         6,458,686         3,429,059            33,598             8,075             1,715                24
+medium_2.txt               663,282            21,203            11,265               195               297                88                 4
+hard_1.txt             >82,551,808        >5,887,744        >4,872,192           127,688             6,795               534                10
+hard_2.txt             >75,171,840        >7,693,056        >5,885,696          >171,264               291                24                 2
+expert_1.txt            17,621,235           324,813           456,899             3,565             4,197             1,279                22
+expert_2.txt           >83,644,416         3,213,813           377,589            18,064             1,073               372                 3
+
+enigma          BT (pa inferencë) (s)       BT + FC (s) BT + FC + MRV (s)           MAC (s)     MAC + MRV (s)    MAC+ + MRV (s)   MAC45 + MRV (s)
+wikipedia.txt                0.248             0.053             0.043             0.014             0.010             0.007             0.005
+easy_1.txt                   0.052             0.021             0.009             0.002             0.002             0.003             0.003
+easy_2.txt                   0.010             0.004             0.004             0.001             0.001             0.001             0.002
+medium_1.txt               >60.000            42.270            42.692             7.252             2.403             1.219             0.150
+medium_2.txt                 0.548             0.161             0.133             0.103             0.193             0.129             0.054
+hard_1.txt                 >60.001           >60.000           >60.002            35.205             2.979             0.650             0.100
+hard_2.txt                 >60.001           >60.001           >60.001           >60.046             0.109             0.039             0.031
+expert_1.txt                13.247             2.331             4.932             1.492             1.774             0.981             0.129
+expert_2.txt               >60.000            21.456             3.973             7.017             0.436             0.326             0.022

@@ -1,0 +1,66 @@
+================================================================================================
+EKSPERIMENTI 1: instanca kryesore (100 mysafirë, 10 tavolina, 300 çifte të ndaluara, 25 të detyrueshme)
+================================================================================================
+Instanca: G = 100 mysafirë (49 M, 51 F), T = 10 tavolina, K = 10 karriga, |N| = 300 çifte të ndaluara, |P| = 25 çifte të detyrueshme, D = 3
+Variabla kryesore x[i,t]: 1000;  variabla ndihmëse: 15780;  gjithsej: 16780
+Grupi i klauzolave                  klauzola   var. ndihmëse
+C1 të paktën një tavolinë                100               0
+C2 më së shumti një tavolinë           4,500               0
+C3 kapaciteti i tavolinës             20,690           9,900
+C4 çiftet e ndaluara                   3,000               0
+C5 çiftet e detyrueshme                  500               0
+C6 balanca gjinore                    12,620           5,880
+GJITHSEJ                              41,410          15,780
+
+Kodimi: 0.013s;  zgjidhja (CaDiCaL): 0.031s;  statusi: SAT
+  Tavolina  1 (5 M, 5 F, dallimi 0): M1m M2m M3m M6f M7f M8f M12f M15m M47f M96m
+  Tavolina  2 (4 M, 6 F, dallimi 2): M4f M10f M13f M14f M17f M19m M50m M56m M76f M93m
+  Tavolina  3 (4 M, 6 F, dallimi 2): M5f M9f M11f M20f M21f M22m M24m M26f M31m M66m
+  Tavolina  4 (6 M, 4 F, dallimi 2): M16m M18f M25m M27f M30f M32f M33m M58m M84m M92m
+  Tavolina  5 (6 M, 4 F, dallimi 2): M23m M28f M29m M34f M36m M37m M38m M40f M55f M85m
+  Tavolina  6 (4 M, 6 F, dallimi 2): M35f M39f M41f M42m M43m M44f M46f M51m M53m M60f
+  Tavolina  7 (5 M, 5 F, dallimi 0): M45m M48f M52m M54m M59f M61m M62f M63f M65f M95m
+  Tavolina  8 (6 M, 4 F, dallimi 2): M49f M57m M64m M67f M69m M70m M73f M74m M75m M99f
+  Tavolina  9 (4 M, 6 F, dallimi 2): M68f M71m M72f M77f M78m M79m M83f M86f M87m M98f
+  Tavolina 10 (5 M, 5 F, dallimi 0): M80f M81f M82f M88f M89m M90f M91m M94m M97m M100m
+Verifikimi i pavarur i uljes: VALIDE (0 shkelje)
+
+================================================================================================
+EKSPERIMENTI 2: instanca të pazgjidhshme (UNSAT) - formula e dallon pamundësinë
+================================================================================================
+instanca                        SAT solver (limit 60s)  para-kontrolli numërues   përshkrimi
+aheng_unsat_grup11.json         UNSAT (0.028s)          UNSAT                     11 mysafirë (5 M + 6 F) që duhet të ulen bashkë > 10 karriga
+                                  -> grup i detyrueshëm me 11 mysafirë > 10 karriga (M1, ...)
+aheng_unsat_gjinia.json         UNSAT (0.294s)          UNSAT                     7 meshkuj që duhet të ulen bashkë -> 7 M + 3 F, dallimi 4 > 3
+                                  -> grup i detyrueshëm me 7 meshkuj dhe 0 femra (max 6 për gjini)
+aheng_unsat_kontradikte.json    UNSAT (0.025s)          UNSAT                     çifti (M1, M2) është njëkohësisht i ndaluar dhe i detyrueshëm
+                                  -> (M1, M2) janë njëkohësisht të ndaluar dhe në të njëjtin grup të detyrueshëm
+aheng_unsat_70_meshkuj.json     TIMEOUT (60.050s)       UNSAT                     70 meshkuj dhe 30 femra: 10 tavolina x max 6 M = 60 < 70
+                                  -> 70 meshkuj > T·h = 10·6 = 60 vende të lejuara për meshkuj
+
+================================================================================================
+EKSPERIMENTI 3: çifte të ndaluara krejt të rastësishme (50 M / 50 F, pa çifte të detyrueshme)
+              vështirësia me rritjen e |N|; 5 instanca për çdo |N|, limit 20s (Glucose 4)
+================================================================================================
+   |N|  dendësia  SAT  UNSAT  TIMEOUT  koha mes. (s)  koha max (s)
+     0     0.000    5      0        0          0.289         0.554
+   250     0.051    5      0        0          0.106         0.144
+   500     0.101    5      0        0          0.547         1.624
+   750     0.152    5      0        0          0.126         0.236
+  1000     0.202    5      0        0          0.235         0.356
+  1100     0.222    5      0        0          0.325         0.838
+  1200     0.242    5      0        0          0.089         0.151
+  1300     0.263    5      0        0          0.222         0.287
+  1400     0.283    5      0        0          1.889         3.372
+  1500     0.303    1      0        4         18.920        20.259
+  2000     0.404    0      0        5         20.479        21.354
+
+================================================================================================
+EKSPERIMENTI 4: ndikimi i kodimit (instanca aheng_1)
+================================================================================================
+kodimi                                        variabla  klauzola  statusi  koha (s)
+seq + gjinia 'simple'                           16,780    41,410      SAT     0.031
+seq + gjinia 'general'                         115,840   239,590      SAT     7.686
+seq + 'simple' + thyerje simetrie               16,780    41,455      SAT     0.031
+seq + 'simple', solver Glucose 4                16,780    41,410      SAT     0.198
+seq + 'simple', solver MiniSat 2.2              16,780    41,410      SAT     0.098

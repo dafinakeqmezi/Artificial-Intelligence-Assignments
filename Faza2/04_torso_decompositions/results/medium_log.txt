@@ -1,0 +1,113 @@
+=== medium (medium-graph): n=1399, m=13799, shkalla max=92 ===
+score = -hypervolume, referenca (1399, 1399), max 20 pika; kufiri teorik -1,957,201
+[0] Baseline
+  permutacion i rastit: i pavlefshem (d > 500), vlen vetem pika (501, 0)  ->  score -1,256,302
+  min-degree: gjeresia e plote 282  ->  score -1,603,300
+>>> pas [0 baseline: min-degree]: score = -1,603,300   (me te gjitha pikat e frontit: -1,605,383)   [1s]
+
+[1a] Heuristika greedy: fshirja nga rrenja, shume fillime te randomizuara
+  mindeg   :    78 ndertime, score i plote me i mire i nje permutacioni -1,620,550
+  frontier :   721 ndertime, score i plote me i mire i nje permutacioni -1,657,011
+  rregulli i zgjedhur per 'ruin & recreate': frontier
+>>> pas [1a greedy (fshirje nga rrenja)]: score = -1,695,843   (me te gjitha pikat e frontit: -1,698,345)   [8s]
+
+[1b] Hill climbing per gjeresite e synuara
+  [HC] raundi 1/2: 32 kerkime x 20s, 87625 vleresime, 30 kerkime e rriten torson  ->  score -1,707,180
+        w=  8: torso    43 ->    44
+        w= 22: torso    59 ->    64
+        w= 22: torso    59 ->    61
+        w= 36: torso    77 ->    93
+        w= 39: torso    84 ->   100
+        w= 39: torso    84 ->    94
+  [HC] raundi 2/2: 32 kerkime x 20s, 93146 vleresime, 29 kerkime e rriten torson  ->  score -1,712,070
+        w=  8: torso    44 ->    45
+        w= 21: torso    64 ->    70
+        w= 21: torso    64 ->    68
+        w= 31: torso    82 ->    86
+        w= 34: torso    91 ->    93
+        w= 49: torso   114 ->   118
+>>> pas [1b hill climbing]: score = -1,712,070   (me te gjitha pikat e frontit: -1,715,347)   [81s]
+
+[2] GRASP (reactive): ndertim greedy i randomizuar me RCL + hill climbing
+  [GRASP] raundi 1/2: 16 procese x 30s, 80 iteracione (729 ndertime, 49550 vleresime te kerkimit lokal)
+        permiresime te frontit: 0 nga ndertimi, 2 nga kerkimi lokal  ->  score -1,712,070
+        perdorimi i alpha: 0: 11x  0.01: 11x  0.02: 13x  0.05: 18x  0.1: 16x  0.2: 11x
+  [GRASP] raundi 2/2: 16 procese x 30s, 80 iteracione (730 ndertime, 50123 vleresime te kerkimit lokal)
+        permiresime te frontit: 0 nga ndertimi, 0 nga kerkimi lokal  ->  score -1,712,070
+        perdorimi i alpha: 0: 13x  0.01: 11x  0.02: 12x  0.05: 14x  0.1: 16x  0.2: 14x
+>>> pas [2 GRASP]: score = -1,712,070   (me te gjitha pikat e frontit: -1,715,349)   [60s]
+
+[3] Simulated annealing per gjeresite e synuara
+  [SA] raundi 1/2: 32 kerkime x 25s, 66595 vleresime, 10 kerkime e rriten torson  ->  score -1,713,287
+        w=100: torso   497 ->   507
+        w=100: torso   497 ->   505
+        w=141: torso   606 ->   608
+        w=180: torso   691 ->   693
+        w=201: torso   740 ->   741
+        w=218: torso   801 ->   819
+  [SA] raundi 2/2: 32 kerkime x 25s, 67474 vleresime, 10 kerkime e rriten torson  ->  score -1,714,167
+        w= 89: torso   192 ->   194
+        w= 89: torso   192 ->   194
+        w=100: torso   507 ->   513
+        w=186: torso   703 ->   709
+        w=216: torso   761 ->   762
+        w=219: torso   842 ->   846
+>>> pas [3 simulated annealing]: score = -1,714,167   (me te gjitha pikat e frontit: -1,717,491)   [101s]
+
+[4] Algoritem evolutiv (gjenetik me nisha, modeli me ishuj)
+  [EA] epoka 1/3: 16 ishuj x 30s, 24 nisha, 40902 femije, 1283 zevendesime  ->  score -1,714,584
+        w=  8: torso +2
+        w= 33: torso +2
+        w= 47: torso +2
+        w= 61: torso +2
+        w= 78: torso +1
+        w=100: torso +6
+  [EA] epoka 2/3: 16 ishuj x 30s, 24 nisha, 43620 femije, 1351 zevendesime  ->  score -1,717,142
+        w= 29: torso +2
+        w= 89: torso +1
+        w=100: torso +4
+        w=167: torso +2
+        w=201: torso +2
+        w=241: torso +1
+  [EA] epoka 3/3: 16 ishuj x 30s, 23 nisha, 47503 femije, 1037 zevendesime  ->  score -1,718,434
+        w= 79: torso +1
+        w=100: torso +2
+        w=255: torso +16
+>>> pas [4 algoritem evolutiv]: score = -1,718,434   (me te gjitha pikat e frontit: -1,721,726)   [91s]
+
+[5a] Neuroevolucion: (mu+lambda)-ES mbi peshat e rrjetit te prioritetit
+    brezi w= 65..129: fitness      86257 ->      72112  (98 gjenerata, 880 rrjete te vleresuara)
+    brezi w=  0.. 64: fitness      90567 ->      86359  (99 gjenerata, 888 rrjete te vleresuara)
+    brezi w= 65..129: fitness      81887 ->      69780  (98 gjenerata, 878 rrjete te vleresuara)
+    brezi w=130..258: fitness      97834 ->      97218  (101 gjenerata, 908 rrjete te vleresuara)
+    brezi w= 65..129: fitness      86257 ->      79694  (104 gjenerata, 929 rrjete te vleresuara)
+    brezi w=130..258: fitness     157297 ->      95716  (94 gjenerata, 843 rrjete te vleresuara)
+    brezi w=  0.. 64: fitness      88718 ->      85886  (97 gjenerata, 873 rrjete te vleresuara)
+    brezi w= 65..129: fitness      81932 ->      69723  (100 gjenerata, 893 rrjete te vleresuara)
+    brezi w=130..258: fitness     143294 ->      95588  (102 gjenerata, 914 rrjete te vleresuara)
+    brezi w=130..258: fitness     157289 ->      95262  (101 gjenerata, 909 rrjete te vleresuara)
+    brezi w=  0..258: fitness     316919 ->     256446  (101 gjenerata, 905 rrjete te vleresuara)
+    brezi w=  0..258: fitness     334132 ->     256155  (104 gjenerata, 930 rrjete te vleresuara)
+    brezi w=  0.. 64: fitness      90567 ->      86564  (106 gjenerata, 947 rrjete te vleresuara)
+    brezi w=  0..258: fitness     334103 ->     254106  (103 gjenerata, 925 rrjete te vleresuara)
+    brezi w=  0..258: fitness     314677 ->     252361  (100 gjenerata, 898 rrjete te vleresuara)
+    brezi w=  0.. 64: fitness      88366 ->      86178  (97 gjenerata, 874 rrjete te vleresuara)
+  [NE] 16 ishuj x 90s  ->  score -1,719,547
+>>> pas [5a neuroevolucion]: score = -1,719,547   (me te gjitha pikat e frontit: -1,723,059)   [90s]
+
+[5b] Simulated annealing i udhehequr nga rrjetet e evoluara
+  [NE+SA] raundi 1/2: 32 kerkime x 25s, 62500 vleresime, 6 kerkime e rriten torson  ->  score -1,721,060
+        w= 94: torso   390 ->   404
+        w= 94: torso   390 ->   400
+        w= 94: torso   390 ->   398
+        w= 97: torso   488 ->   504
+        w= 97: torso   488 ->   504
+        w=255: torso  1068 ->  1399
+  [NE+SA] raundi 2/2: 32 kerkime x 25s, 62820 vleresime, 2 kerkime e rriten torson  ->  score -1,721,174
+        w=100: torso   525 ->   529
+        w=165: torso   664 ->   667
+>>> pas [5b neuroevolucion + kerkim lokal]: score = -1,721,174   (me te gjitha pikat e frontit: -1,724,359)   [101s]
+
+Dorezimi: 20 vektore vendimi. Verifikimi me portin e fitness-it zyrtar: OK
+  pikat (width, t): [(8, 1352), (21, 1327), (35, 1301), (49, 1277), (65, 1249), (80, 1223), (94, 995), (95, 899), (100, 870), (113, 847), (125, 817), (142, 786), (153, 759), (165, 732), (181, 695), (200, 655), (219, 553), (230, 508), (241, 467), (255, 0)]
+SCORE FINAL medium (medium-graph): -1,721,174     [551s gjithsej]

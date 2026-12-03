@@ -1,0 +1,32 @@
+==============================================================================================================
+EKSPERIMENTI 3: Fillimi 'kolonë' (të gjitha mbretëreshat në kolonën 1; pa fusha të bllokuara)
+==============================================================================================================
+| N  | Heuristika      | h(s0) | statusi | kosto | nyje   | gjeneruar | ri-hapur | koha (s) |
+|----|-----------------|-------|---------|-------|--------|-----------|----------|----------|
+|  6 | h1 çiftet       |    15 | found   |     7 |     36 |     1,080 |        0 |    0.007 |
+|  6 | h2 mbretëreshat |     6 | found   |     5 |     11 |       330 |        0 |    0.002 |
+|  6 | h3 max-vijë     |     5 | found   |     5 |    261 |     7,830 |        0 |    0.031 |
+|  6 | h4 vertex-cover |     5 | found   |     5 |      5 |       150 |        0 |    0.003 |
+|  6 | h5 matching     |     3 | found   |     5 |    376 |    11,280 |        0 |    0.062 |
+|  7 | h1 çiftet       |    21 | found   |     7 |      7 |       294 |        0 |    0.004 |
+|  7 | h2 mbretëreshat |     7 | found   |     6 |     12 |       504 |        0 |    0.005 |
+|  7 | h3 max-vijë     |     6 | found   |     6 |  3,176 |   133,392 |        0 |    0.586 |
+|  7 | h4 vertex-cover |     6 | found   |     6 |      8 |       336 |        0 |    0.010 |
+|  7 | h5 matching     |     3 | found   |     6 |  3,234 |   135,828 |        0 |    1.019 |
+|  8 | h1 çiftet       |    28 | found   |     8 |     13 |       728 |        0 |    0.006 |
+|  8 | h2 mbretëreshat |     8 | found   |     7 |     72 |     4,032 |        0 |    0.031 |
+|  8 | h3 max-vijë     |     7 | found   |     7 | 45,424 | 2,543,744 |        0 |   14.117 |
+|  8 | h4 vertex-cover |     7 | found   |     7 |     11 |       616 |        0 |    0.013 |
+|  8 | h5 matching     |     4 | found   |     7 | 33,943 | 1,900,808 |        0 |   12.718 |
+|  9 | h1 çiftet       |    36 | found   |     9 |     10 |       720 |        0 |    0.006 |
+|  9 | h2 mbretëreshat |     9 | found   |     8 |     50 |     3,600 |        0 |    0.029 |
+|  9 | h3 max-vijë     |     8 | limit   | -     | 92,537 | 6,662,592 |        0 |   60.117 |
+|  9 | h4 vertex-cover |     8 | found   |     8 |    353 |    25,416 |        0 |    0.494 |
+|  9 | h5 matching     |     4 | limit   | -     | 64,274 | 4,627,656 |        0 |   60.000 |
+| 10 | h1 çiftet       |    45 | found   |    11 |     64 |     5,760 |        0 |    0.073 |
+| 10 | h2 mbretëreshat |    10 | found   |     9 |    187 |    16,830 |        0 |    0.161 |
+| 10 | h3 max-vijë     |     9 | limit   | -     | 66,937 | 6,024,240 |        0 |   60.045 |
+| 10 | h4 vertex-cover |     9 | found   |     9 |    174 |    15,660 |        0 |    0.279 |
+| 10 | h5 matching     |     5 | limit   | -     | 45,097 | 4,058,640 |        0 |   60.000 |
+Shënim: grafi i konflikteve në s0 është klika K_N, prandaj h4(s0) = N - 1 = h*(s0): heuristika është
+ekzakte në gjendjen fillestare, kurse h1(s0) = N(N-1)/2 dhe h2(s0) = N e mbivlerësojnë koston.

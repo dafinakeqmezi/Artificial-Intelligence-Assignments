@@ -1,0 +1,34 @@
+{
+ "guests": 100,
+ "tables": 10,
+ "chairs": 10,
+ "max_gender_diff": 3,
+ "gender": "MMFMFFFFFMFFMMFFFFFFFFFFMMFFMFFFMFFMMMMMMFFFMMFMMMMMFMFFFFFMMMMMFMMFMFFMFMFMMMFFFMMFMMMMFMFFFMFFMMMM",
+ "cannot": [],
+ "must": [
+  [
+   1,
+   2
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   10,
+   13
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   14,
+   25
+  ]
+ ]
+}

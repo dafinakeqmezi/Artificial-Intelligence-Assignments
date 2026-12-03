@@ -1,0 +1,4 @@
+numpy>=1.24        # detyra 4 (Torso Decompositions): vlerësuesi dhe arkivi
+matplotlib>=3.5    # figurat e detyrave 3 dhe 4 (opsionale)
+python-sat>=1.8    # detyra 2: SAT solver (CaDiCaL, Glucose, MiniSat)
+ortools>=9.8       # opsionale: verifikim me CP-SAT (detyrat 1 dhe 3)
