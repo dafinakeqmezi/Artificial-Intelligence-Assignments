@@ -116,3 +116,18 @@ score = -hypervolume, referenca (2426, 2426), max 20 pika; kufiri teorik -5,885,
 Dorezimi: 20 vektore vendimi. Verifikimi me portin e fitness-it zyrtar: OK
   pikat (width, t): [(24, 2261), (39, 2178), (57, 1985), (78, 1841), (92, 1686), (108, 1276), (127, 1112), (147, 1029), (162, 931), (174, 824), (195, 717), (217, 624), (241, 504), (267, 411), (298, 303), (331, 236), (365, 168), (399, 100), (449, 50), (499, 0)]
 SCORE FINAL hard (large-graph): -5,481,473     [609s gjithsej]
+
+[6] Intensifikim (hard): 8 cikle EA -> neuroevolucion -> SA, nisur nga score -5,481,473
+  cikli 1/8: EA -4,809  NE +0  SA -1,169   ->  score -5,487,451   [170s]
+  cikli 2/8: EA -397  NE -9  SA -160   ->  score -5,488,017   [170s]
+  cikli 3/8: EA -1,077  NE +0  SA -28   ->  score -5,489,122   [170s]
+  cikli 4/8: EA -936  NE +0  SA -58   ->  score -5,490,116   [172s]
+  cikli 5/8: EA -241  NE -77  SA -284   ->  score -5,490,718   [170s]
+  cikli 6/8: EA -23  NE +0  SA -78   ->  score -5,490,819   [170s]
+  cikli 7/8: EA -71  NE +0  SA +0   ->  score -5,490,890   [170s]
+  cikli 8/8: EA -382  NE -34  SA -317   ->  score -5,491,623   [170s]
+>>> pas [6 intensifikim (8 cikle)]: score = -5,491,623   (me te gjitha pikat e frontit: -5,512,033)   [1365s]
+
+Dorezimi: 20 vektore vendimi. Verifikimi me portin e fitness-it zyrtar: OK
+  pikat (width, t): [(13, 2338), (30, 2218), (45, 2107), (59, 1948), (76, 1778), (93, 1583), (106, 1278), (125, 1095), (149, 920), (167, 808), (193, 693), (219, 589), (241, 496), (271, 395), (299, 300), (332, 234), (365, 168), (399, 100), (449, 50), (499, 0)]
+SCORE FINAL hard (large-graph): -5,491,623

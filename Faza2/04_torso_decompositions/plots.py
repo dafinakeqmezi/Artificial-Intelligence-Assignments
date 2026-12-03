@@ -59,7 +59,7 @@ def main():
 
         ax = axes[0][c]
         shown = [(stages[0], "min-degree (baseline)"), (stages[1], "pas greedy (1a)"),
-                 (stages[-1], "fronti final (pas fazes 5)")]
+                 (stages[-1], "fronti final")]
         for (stg, label), col in zip(shown, RAMP):
             x, y = front_xy(stg["front_t"], n)
             ax.step(x, y, where="post", color=col, lw=2, label=label)

@@ -44,7 +44,7 @@ def initial_theta(rule, rng):
 
 
 def ne_job(args):
-    lo, hi, rule, secs, seed, best = args
+    lo, hi, rule, secs, seed, best, init = args
     rng = np.random.default_rng(seed)
     n = cm.G.n
     arc = cm.local_archive(n, best)
@@ -60,7 +60,7 @@ def ne_job(args):
         f = float(C.t_of_width(a)[lo:hi + 1].sum())
         return f if valid else f * 1.02 + 1.0
 
-    th0 = initial_theta(rule, rng)
+    th0 = initial_theta(rule, rng) if init is None else np.array(init, dtype=np.float64)
     parents = [(fitness(th0), th0, SIGMA0)]
     f_start = parents[0][0]
     history = [f_start]
@@ -91,20 +91,25 @@ def bands(archive):
     return [(0, a), (a + 1, b), (b + 1, full), (0, full)]
 
 
-def run_islands(pool, archive, rules, secs, n_proc, seed, log):
-    """Kthen listen [(brezi, theta)] te rrjeteve me te mira."""
-    bs = bands(archive)
+def run_islands(pool, archive, rules, secs, n_proc, seed, log, init=None, verbose=True):
+    """
+    Kthen listen [(brezi, theta)] te rrjeteve me te mira.
+    init: lista [(brezi, theta)] nga nje ekzekutim i meparshem - evolucioni vazhdon prej tyre.
+    """
+    bs = bands(archive) if init is None else [b for b, _ in init]
+    start = dict(init) if init is not None else {}
     jobs = []
     for i in range(n_proc):
         lo, hi = bs[i % len(bs)]
         rule = rules[(i // len(bs)) % len(rules)]
-        jobs.append((lo, hi, rule, secs, seed * 104729 + i, archive.best.copy()))
+        jobs.append((lo, hi, rule, secs, seed * 104729 + i, archive.best.copy(), start.get((lo, hi))))
     best = {}
     hist = {}
     for band, f0, f1, theta, gens, evals, history, arc in pool.imap_unordered(ne_job, jobs):
         archive.merge(arc)
-        log(f"    brezi w={band[0]:3d}..{band[1]:3d}: fitness {f0:10.0f} -> {f1:10.0f}  "
-            f"({gens} gjenerata, {evals} rrjete te vleresuara)")
+        if verbose:
+            log(f"    brezi w={band[0]:3d}..{band[1]:3d}: fitness {f0:10.0f} -> {f1:10.0f}  "
+                f"({gens} gjenerata, {evals} rrjete te vleresuara)")
         if band not in best or f1 < best[band][0]:
             best[band] = (f1, theta)
             hist[band] = history

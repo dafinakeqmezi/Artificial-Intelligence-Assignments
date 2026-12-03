@@ -6,13 +6,13 @@ duke aplikuar algoritme metaheuristike.
 Algoritmet janë aplikuar **me rend**, secili duke vazhduar nga fronti që la i mëparshmi, dhe pas secilit
 është matur score‑i zyrtar:
 
-**heuristikë greedy → Hill Climbing → GRASP → Simulated Annealing → Algoritëm Evolutiv → Neuroevolucion**
+**heuristikë greedy → Hill Climbing → GRASP → Simulated Annealing → Algoritëm Evolutiv → Neuroevolucion → intensifikim**
 
 | Instanca | n | m | **Score final (zyrtar)** | Vektorë |
 |---|---|---|---|---|
 | easy → `small-graph`   | 1357 | 2 280   | **−1 829 923** | 20 |
-| medium → `medium-graph` | 1399 | 13 799  | **−1 721 174** | 20 |
-| hard → `large-graph`   | 2426 | 253 895 | **−5 481 473** | 20 |
+| medium → `medium-graph` | 1399 | 13 799  | **−1 726 692** | 20 |
+| hard → `large-graph`   | 2426 | 253 895 | **−5 491 623** | 20 |
 
 Score‑i është negativ në të gjitha instancat, sepse platforma e ESA‑s e jep si `−hypervolume`
 (sa më i vogël, aq më mirë). Vlerat janë llogaritur lokalisht me një port të kodit zyrtar të vlerësimit;
@@ -111,6 +111,7 @@ duke rirenditur prefiksin me min‑degree (rendi para torsos nuk ndikon te torso
 | 4 | **Algoritëm evolutiv** | `stage4_evolutionary.py` | gjenetik me **nisha** (një për gjerësi, si MAP‑Elites) dhe **ishuj**; kryqëzim one‑point në rendin e fshirjes (maja e pemës nga prindi A, pjesa tjetër sipas B); mutacion R/I/B; fëmija zëvendëson banorin e çdo nishe ku është më i mirë |
 | 5a | **Neuroevolucion** | `stage5_neuroevolution.py` | evoluohen peshat e një rrjeti (8 veçori → 8 tanh → 1, plus term linear; 88 parametra) që jep prioritetin e fshirjes; `(3+9)`‑ES me vetëpërshtatje të σ; 16 ishuj, secili i specializuar për një brez gjerësish |
 | 5b | NE + kërkim lokal | `stage5_neuroevolution.py` | rrjetet e evoluara zëvendësojnë rregullin e dorës brenda lëvizjes R të simulated annealing‑ut |
+| 6 | Intensifikim | `stage6_intensify.py` | vazhdon nga fronti dhe rrjetet e ruajtura dhe përsërit në cikle fazat 4, 5a dhe 5b, tani të gjitha me rrjetet e evoluara në lëvizjen R (ishujt tek të algoritmit evolutiv mbajnë rregullin e dorës për larmi; neuroevolucioni vazhdon nga rrjetet e ruajtura) |
 
 Rrjeti niset nga rregulli i dorës (shtresa dalëse zero), prandaj individi i parë e riprodhon heuristikën
 e fazës 1a dhe evolucioni vetëm mund ta përmirësojë. Të gjitha fazat punojnë në 16 procese paralele dhe
@@ -118,8 +119,9 @@ ndajnë një arkiv: për çdo gjerësi `w = 0..500`, `t` më i vogël i gjetur d
 
 ## 4. Rezultatet
 
-Ekzekutimi: `python run_all.py easy medium hard` (16 bërthama, rreth 9–10 min për instancë). Tabela tregon
-score‑in zyrtar me 20 pika **pas** secilës fazë.
+Ekzekutimi: `python run_all.py easy medium hard` (16 bërthama, rreth 9–10 min për instancë), pastaj
+`python stage6_intensify.py medium hard --cycles 8` (rreth 23 min për instancë). Tabela tregon score‑in
+zyrtar me 20 pika **pas** secilës fazë.
 
 | Pas fazës | easy (`small-graph`) | medium (`medium-graph`) | hard (`large-graph`) | Koha |
 |---|---|---|---|---|
@@ -131,9 +133,11 @@ score‑in zyrtar me 20 pika **pas** secilës fazë.
 | 3 · **simulated annealing** | −1 829 923 | −1 714 167 | −5 418 644 | 100 s |
 | 4 · **algoritëm evolutiv** | −1 829 923 | −1 718 434 | −5 452 389 | 90 s |
 | 5a · **neuroevolucion** | −1 829 923 | −1 719 547 | −5 478 645 | 90 s |
-| 5b · NE + kërkim lokal | **−1 829 923** | **−1 721 174** | **−5 481 473** | 100 s |
+| 5b · NE + kërkim lokal | **−1 829 923** | −1 721 174 | −5 481 473 | 100 s |
+| 6 · intensifikim (8 cikle) | nuk u ekzekutua ² | **−1 726 692** | **−5 491 623** | 23 min |
 
 ¹ Permutacioni i rastit ka `d > 500`, prandaj vlen vetëm pika `(501, 0)`.
+² Te easy asnjë fazë pas hill climbing nuk gjeti përmirësim, prandaj intensifikimi nuk u lëshua.
 
 ![frontet dhe score-i pas cdo faze](results/fronts_and_stages.png)
 
@@ -152,10 +156,15 @@ score‑in zyrtar me 20 pika **pas** secilës fazë.
 * **hard:** kërkimi lokal me rregullin e dorës shton pak (hill climbing +15 561, simulated annealing +898).
   Kërcimet e mëdha vijnë nga **algoritmi evolutiv (+33 745)** dhe **neuroevolucioni (+26 256)**. Grafi ka
   tri klika (K500, K400, K300); kryqëzimi kombinon maja të mira pemësh nga gjerësi fqinje, dhe rrjeti mëson
-  në çfarë rendi t'i fshijë klikat, gjë që rregulli i dorës nuk e di. Për gjerësi ≥ 298 pikat përputhen me
+  në çfarë rendi t'i fshijë klikat, gjë që rregulli i dorës nuk e di. Për gjerësi ≥ 299 pikat përputhen me
   kufirin `t ≥ Σ_K max(0, |K| − (w+1))`, pra janë optimale.
-* **Kufiri prej 20 pikash kushton.** Me të gjitha pikat e frontit score‑i do të ishte −1 724 359 (medium)
-  dhe −5 500 866 (hard).
+* **Intensifikimi (faza 6) shton +5 518 te medium dhe +10 150 te hard.** Pothuajse gjithë fitimi vjen nga
+  algoritmi evolutiv (medium 4 748 nga 5 518; hard 7 936 nga 10 150), që tani e përdor rrjetin e evoluar
+  në lëvizjen R. Simulated annealing shton pak (770 dhe 2 094), ndërsa vazhdimi i neuroevolucionit
+  pothuajse asgjë (0 dhe 120): rrjetet e fazës 5a janë tashmë afër më së mirës që gjen kjo ES. Fitimet bien
+  nga cikli në cikël (hard: 5 978 në ciklin e parë, 733 në të fundit).
+* **Kufiri prej 20 pikash kushton.** Me të gjitha pikat e frontit score‑i do të ishte −1 730 023 (medium)
+  dhe −5 512 033 (hard).
 
 ### 20 vektorët e dorëzuar
 
@@ -163,10 +172,10 @@ score‑in zyrtar me 20 pika **pas** secilës fazë.
 
 * **easy:** (0,1356) (1,1084) (2,1068) (3,1044) (4,1012) (5,972) (6,924) (7,867) (8,776) (9,678) (10,574)
   (11,465) (12,352) (13,236) (14,118) (15,0), plus 4 vektorë plotësues (1,1085) (6,925) (10,575) (15,1)
-* **medium:** (8,1352) (21,1327) (35,1301) (49,1277) (65,1249) (80,1223) (94,995) (95,899) (100,870)
-  (113,847) (125,817) (142,786) (153,759) (165,732) (181,695) (200,655) (219,553) (230,508) (241,467) (255,0)
-* **hard:** (24,2261) (39,2178) (57,1985) (78,1841) (92,1686) (108,1276) (127,1112) (147,1029) (162,931)
-  (174,824) (195,717) (217,624) (241,504) (267,411) (298,303) (331,236) (365,168) (399,100) (449,50) (499,0)
+* **medium:** (8,1352) (23,1319) (39,1289) (53,1261) (67,1239) (79,1217) (91,1041) (92,862) (105,835)
+  (122,804) (134,772) (146,746) (162,720) (176,698) (187,672) (201,638) (219,537) (231,471) (246,368) (255,0)
+* **hard:** (13,2338) (30,2218) (45,2107) (59,1948) (76,1778) (93,1583) (106,1278) (125,1095) (149,920)
+  (167,808) (193,693) (219,589) (241,496) (271,395) (299,300) (332,234) (365,168) (399,100) (449,50) (499,0)
 
 **Pse easy ka 16 pika të frontit dhe 4 plotësuese.** Një pikë vlen vetëm nëse nuk dominohet, pra pikat e
 dobishme kanë gjerësi të ndryshme. Te easy gjithë grafi (`t = 0`) arrihet me gjerësi 15, prandaj çdo pikë
@@ -182,10 +191,10 @@ Vlerat më të mira të leaderboard‑it, të lexuara nga faqet e problemeve më
 | Problemi | Vendi i parë | Rezultati ynë | Ku do të binte |
 |---|---|---|---|
 | `small-graph`  | −1 829 919 | −1 829 923 | mbi vendin e parë (4 njësi) |
-| `medium-graph` | −1 745 122 | −1 721 174 | mes vendit 5 (−1 725 223) dhe 6 (−1 661 858) |
-| `large-graph`  | −5 493 062 | −5 481 473 | mes vendit 2 (−5 491 042) dhe 3 (−5 479 264) |
+| `medium-graph` | −1 745 122 | −1 726 692 | mes vendit 4 (−1 732 287) dhe 5 (−1 725 223) |
+| `large-graph`  | −5 493 062 | −5 491 623 | mes vendit 1 dhe 2 (−5 491 042) |
 
-Te medium mbetet hapësirë: vendi i parë është 23 948 njësi më mirë.
+Te medium mbetet hapësirë: vendi i parë është 18 430 njësi më mirë. Te hard vendi i parë është 1 439 njësi më mirë.
 
 ## 5. Verifikimi
 
@@ -209,6 +218,7 @@ stage2_grasp.py                 faza 2: GRASP (ndertim greedy i randomizuar me R
 stage3_simulated_annealing.py   faza 3: simulated annealing
 stage4_evolutionary.py          faza 4: algoritem gjenetik me nisha dhe ishuj
 stage5_neuroevolution.py        faza 5: neuroevolucion
+stage6_intensify.py             faza 6: vazhdim ne cikle (EA -> neuroevolucion -> SA) nga results/
 run_all.py                      te gjitha fazat me rend, score pas secilit, dorezimi + verifikimi
 selftest.py, plots.py           verifikimi i pavarur, grafiket
 data/                           easy.gr, medium.gr, hard.gr (nga github.com/esa/SpOC3)
@@ -217,7 +227,8 @@ results/                        submission_*.json, *_log.txt, *_stats.json, *_ar
 
 ```bash
 pip install numpy matplotlib
-python run_all.py easy medium hard      # ekzekutimi i plote (~28 min ne 16 berthama)
+python run_all.py easy medium hard      # fazat 0-5 (~28 min ne 16 berthama)
+python stage6_intensify.py medium hard --cycles 8   # faza 6, vazhdon nga results/ (~46 min)
 python run_all.py medium --scale 0.3    # buxhet kohor me i vogel
 python selftest.py                      # verifikimi
 python plots.py                         # grafiket

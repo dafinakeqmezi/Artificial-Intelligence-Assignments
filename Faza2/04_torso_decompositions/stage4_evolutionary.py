@@ -91,14 +91,19 @@ def ea_job(args):
                 if rng.random() >= P_MUT:
                     continue
         m = cm.pick_move(weights, rng)
-        p, a, valid = cm.evaluate(cm.neighbour(p, a, w, rng, theta, m))
+        th = theta[w] if isinstance(theta, dict) else theta
+        p, a, valid = cm.evaluate(cm.neighbour(p, a, w, rng, th, m))
         if settle(p, a, valid):
             weights[m] += 1.0
     t_end = {w: int((pop[w][1] > w).sum()) for w in cells}
     return t_start, t_end, births, replaced, arc
 
 
-def run_islands(pool, archive, theta, epochs, secs, n_proc, seed, log):
+def run_islands(pool, archive, theta, epochs, secs, n_proc, seed, log, alt=None):
+    """
+    theta: rregulli i levizjes R - vektor peshash, ose funksion w -> peshat (rrjetet e
+    evoluara). alt: nese jepet, ishujt tek e perdorin kete rregull ne vend te theta.
+    """
     rng = np.random.default_rng(seed)
     n = archive.n
     for e in range(epochs):
@@ -106,8 +111,9 @@ def run_islands(pool, archive, theta, epochs, secs, n_proc, seed, log):
         if not cells:
             return
         perms = {w: archive.perm[w] for w in cells}
-        jobs = [(perms, secs, seed * 7919 + e * 131 + i, theta, archive.best.copy())
-                for i in range(n_proc)]
+        th = {w: theta(w) for w in cells} if callable(theta) else theta
+        jobs = [(perms, secs, seed * 7919 + e * 131 + i, alt if (alt is not None and i % 2) else th,
+                 archive.best.copy()) for i in range(n_proc)]
         births = repl = 0
         gain = {}
         for ts, te, b, r, arc in pool.imap_unordered(ea_job, jobs):

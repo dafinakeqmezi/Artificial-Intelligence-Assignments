@@ -111,3 +111,18 @@ score = -hypervolume, referenca (1399, 1399), max 20 pika; kufiri teorik -1,957,
 Dorezimi: 20 vektore vendimi. Verifikimi me portin e fitness-it zyrtar: OK
   pikat (width, t): [(8, 1352), (21, 1327), (35, 1301), (49, 1277), (65, 1249), (80, 1223), (94, 995), (95, 899), (100, 870), (113, 847), (125, 817), (142, 786), (153, 759), (165, 732), (181, 695), (200, 655), (219, 553), (230, 508), (241, 467), (255, 0)]
 SCORE FINAL medium (medium-graph): -1,721,174     [551s gjithsej]
+
+[6] Intensifikim (medium): 8 cikle EA -> neuroevolucion -> SA, nisur nga score -1,721,174
+  cikli 1/8: EA -1,224  NE +0  SA -43   ->  score -1,722,441   [167s]
+  cikli 2/8: EA -479  NE +0  SA -131   ->  score -1,723,051   [166s]
+  cikli 3/8: EA -655  NE +0  SA -81   ->  score -1,723,787   [167s]
+  cikli 4/8: EA -810  NE +0  SA -53   ->  score -1,724,650   [167s]
+  cikli 5/8: EA -314  NE +0  SA -183   ->  score -1,725,147   [167s]
+  cikli 6/8: EA -585  NE +0  SA -9   ->  score -1,725,741   [167s]
+  cikli 7/8: EA -371  NE +0  SA -143   ->  score -1,726,255   [167s]
+  cikli 8/8: EA -310  NE +0  SA -127   ->  score -1,726,692   [167s]
+>>> pas [6 intensifikim (8 cikle)]: score = -1,726,692   (me te gjitha pikat e frontit: -1,730,023)   [1337s]
+
+Dorezimi: 20 vektore vendimi. Verifikimi me portin e fitness-it zyrtar: OK
+  pikat (width, t): [(8, 1352), (23, 1319), (39, 1289), (53, 1261), (67, 1239), (79, 1217), (91, 1041), (92, 862), (105, 835), (122, 804), (134, 772), (146, 746), (162, 720), (176, 698), (187, 672), (201, 638), (219, 537), (231, 471), (246, 368), (255, 0)]
+SCORE FINAL medium (medium-graph): -1,726,692

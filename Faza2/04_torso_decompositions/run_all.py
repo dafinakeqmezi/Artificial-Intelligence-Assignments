@@ -15,6 +15,8 @@ Score-i eshte NEGATIV; sa me i vogel, aq me mire.
 Perdorimi:
     python run_all.py easy medium hard
     python run_all.py medium --scale 0.5        # buxhet kohor i pergjysmuar
+
+Faza 6 (stage6_intensify.py) vazhdon nga rezultatet e ruajtura ketu.
 """
 
 import argparse
@@ -36,6 +38,28 @@ import torso_core as C
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
+
+
+def submit_and_verify(name, G, archive, log):
+    """Shkruan dorezimin (20 vektore) dhe arkivin; e rivlereson me portin e kodit zyrtar."""
+    n = G.n
+    xs, n_front = archive.decision_vectors()
+    pts, score = C.verify_submission(G, xs)
+    expect = C.select_k(archive.points(), n)
+    ok = (sorted(pts[:n_front]) == sorted(expect) and score == archive.score()
+          and len(xs) <= C.MAX_SOLUTIONS)
+    extra = len(xs) - n_front
+    log(f"Dorezimi: {len(xs)} vektore vendimi"
+        + (f" ({n_front} pikat e frontit + {extra} vektore te dominuar qe nuk e ndryshojne score-in)"
+           if extra else "")
+        + f". Verifikimi me portin e fitness-it zyrtar: {'OK' if ok else 'MOSPERPUTHJE'}")
+    log(f"  pikat (width, t): {sorted(pts[:n_front])}")
+    if extra:
+        log(f"  vektoret shtese (te dominuar): {sorted(pts[n_front:])}")
+    C.write_submission(xs, C.PROBLEM_IDS[name], os.path.join(OUT, f"submission_{name}.json"))
+    archive.save(os.path.join(OUT, f"{name}_archive.json"))
+    return {"final_score": int(score), "verified": bool(ok), "points": sorted(pts[:n_front]),
+            "padding_points": sorted(pts[n_front:]), "n_vectors": len(xs)}
 
 
 def run(name, args):
@@ -150,33 +174,19 @@ def run(name, args):
     pool.join()
 
     # ---------------- dorezimi + verifikimi me kodin zyrtar ----------------
-    xs, n_front = archive.decision_vectors()
-    pts, score = C.verify_submission(G, xs)
-    expect = C.select_k(archive.points(), n)
-    ok = (sorted(pts[:n_front]) == sorted(expect) and score == archive.score()
-          and len(xs) <= C.MAX_SOLUTIONS)
-    extra = len(xs) - n_front
-    log(f"Dorezimi: {len(xs)} vektore vendimi"
-        + (f" ({n_front} pikat e frontit + {extra} vektore te dominuar qe nuk e ndryshojne score-in)"
-           if extra else "")
-        + f". Verifikimi me portin e fitness-it zyrtar: {'OK' if ok else 'MOSPERPUTHJE'}")
-    log(f"  pikat (width, t): {sorted(pts[:n_front])}")
-    if extra:
-        log(f"  vektoret shtese (te dominuar): {sorted(pts[n_front:])}")
-    log(f"SCORE FINAL {name} ({C.PROBLEM_IDS[name]}): {score:,}     [{time.time() - t_all:.0f}s gjithsej]")
-    C.write_submission(xs, C.PROBLEM_IDS[name], os.path.join(OUT, f"submission_{name}.json"))
-    archive.save(os.path.join(OUT, f"{name}_archive.json"))
+    out = submit_and_verify(name, G, archive, log)
+    log(f"SCORE FINAL {name} ({C.PROBLEM_IDS[name]}): {out['final_score']:,}     [{time.time() - t_all:.0f}s gjithsej]")
     np.save(os.path.join(OUT, f"{name}_networks.npy"), np.array([th for _, th in nets]))
+    stats = {"instance": name, "problem": C.PROBLEM_IDS[name], "n": n, "m": G.m,
+             "random_score": int(rnd.score()), "rule": rule_name, "stages": stages,
+             "bands": [list(b) for b, _ in nets],
+             "ne_history": {f"{b[0]}-{b[1]}": h for b, h in hist.items()},
+             "seconds": round(time.time() - t_all, 1)}
+    stats.update(out)
     with open(os.path.join(OUT, f"{name}_stats.json"), "w") as f:
-        json.dump({"instance": name, "problem": C.PROBLEM_IDS[name], "n": n, "m": G.m,
-                   "random_score": int(rnd.score()), "stages": stages,
-                   "final_score": int(score), "verified": bool(ok),
-                   "points": sorted(pts[:n_front]), "padding_points": sorted(pts[n_front:]),
-                   "n_vectors": len(xs), "bands": [list(b) for b, _ in nets],
-                   "ne_history": {f"{b[0]}-{b[1]}": h for b, h in hist.items()},
-                   "seconds": round(time.time() - t_all, 1)}, f)
+        json.dump(stats, f)
     logf.close()
-    return score
+    return out["final_score"]
 
 
 if __name__ == "__main__":
